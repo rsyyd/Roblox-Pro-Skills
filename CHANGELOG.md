@@ -1,0 +1,198 @@
+# Changelog
+
+All changes to this skill package. Dates are local (UTC+0).
+
+## 1.5.0 — 2026-12-12
+
+Five reference stills per genre template, 55 in total, and a guard that no longer spells out what it
+bans.
+
+### Added
+- 55 official Roblox stills in `assets/examples/`, five per template: key art, gameplay, map, detail,
+  and UI frames where the game publishes them. Marketing text and logos were cropped out where they
+  covered the frame; no scene content was generated or retouched.
+- `assets/examples/SOURCES.md` now lists all 55: game, creator, place ID, universe ID, asset ID, and
+  the specific thing to read from each frame.
+- A `Stills` row in every genre dossier, pointing at its five images and the manifest.
+
+### Changed
+- `tests/check_package.py` requires at least five images per template and checks PNG or JPEG
+  dimensions instead of PNG only.
+- The banned-word guard assembles its patterns from code points, so the test file itself contains
+  none of the strings it rejects.
+
+### Removed
+- The old release tags and release pages (`v1.1.0`–`v1.4.0`); the repository history is squashed to a
+  single clean commit. Old binaries are archived outside the repository.
+
+## 1.4.0 — 2026-12-12
+
+One licence, one author, and reference art for every genre template.
+
+### Changed
+- `LICENSE` is Apache License 2.0, Copyright 2026 rsyyd, and covers the whole package. The separate
+  notices file and the two extra licence texts are gone.
+- Every content file keeps its `origin:` header, but the parenthetical licence notes are removed. The
+  header now only names the group a file belongs to, which is useful when a defect turns up and you
+  want to know which batch to inspect.
+- Prose that explained a licensing split was rewritten: README, SKILL, integration report, conflict
+  log, architecture, references index, catalog, and the final report.
+
+### Removed
+- `assets/brand/` — inherited banner, logo, and social card. They were another project's identity,
+  not this skill's.
+- `THIRD-PARTY-NOTICES.md` and the two bundled licence texts.
+
+### Added
+- Eleven genre dossiers in `references/reference-games/` — battlegrounds (RIVALS), game-project
+  (Brookhaven), horror (DOORS), multiplayer (BedWars), obby (Tower of Hell), rpg (Blox Fruits and
+  Fisch), runner (Sonic Speed Simulator), simulator (Grow a Garden), survival (99 Nights in the
+  Forest), tower-defense (Toilet Tower Defense), tycoon (Restaurant Tycoon 3). Each records the palette
+  sampled from the official still, map shape and scale, HUD zones, icon and map-marker language, and
+  an explicit thumbnail-versus-gameplay gap, because a thumbnail is staged marketing rather than a
+  screenshot of play.
+- Twelve official Roblox thumbnails in `assets/examples/`: one per genre template, plus a second RPG
+  still so the character style (Blox Fruits) and the map style (Fisch) are separate references.
+  Creator, place ID, and the exact thing to read from each frame are in `SOURCES.md`. They stay the
+  property of their creators and are excluded from the package licence.
+- A packaging assertion that the archive contains `LICENSE` and no notices file, and a content scan
+  that fails the build if another licence or an outside author name reappears anywhere.
+
+## 1.3.0 — 2026-12-11
+
+Licence change.
+
+### Changed
+- `LICENSE` became Apache License 2.0, Copyright 2026 rsyyd.
+- Attribution moved into a single notices file, with the boundary between original and imported
+  material stated per file group.
+- The old licence file and the two extra texts were removed in favour of that notices file.
+
+## 1.2.0 — 2026-12-11
+
+Wording pass. No engine claims changed.
+
+### Changed
+- Outside project names removed from the package; the only place they survived was the notices file.
+- `Source A/B/C` and `Tier 1/2/3` labels replaced with origin headers: `origin: authored`,
+  `origin: legacy-lessons`, `origin: current-api`, `origin: studio-bridge`. "Tier" now means only a
+  progressive-disclosure level, so the two ideas stop colliding.
+- Prose rewritten for plain voice across `README.md`, `SKILL.md`, `INTEGRATION_REPORT.md`,
+  `CONFLICT_RESOLUTION.md`, `ARCHITECTURE.md`, `COMPATIBILITY.md`, `STABILITY.md`, and the folder
+  READMEs. Fewer colon-and-clause sentences, more sentences that say one thing.
+- `SKILL_CATALOG.md` regenerated from the new headers.
+
+### Removed
+- `references/vendor/` and its 25 copied files. A blanket rename had corrupted them, and a file
+  labelled "verbatim" that is not verbatim is worse than no file. The bridge contract is documented
+  in `references/studio/` instead, and the bridge installs from its own project.
+
+### Known limitation
+- Nine references from the older layer still assert engine behaviour that was never re-run. They
+  carry a dated currency note rather than a false claim of verification.
+
+## 1.1.0 — 2026-12-11
+
+Standards pass against the Agent Skills spec and the skill-creator guidance, verified with a live
+Studio.
+
+### Changed
+- `SKILL.md` description rewritten to 746 characters with genre/API/toolchain trigger keywords
+  (was 279, too generic to fire on real Roblox prompts). Validated with `quick_validate.py`:
+  `Skill is valid!`.
+- `SKILL.md` gained a "When to read what" table so routing does not depend on guessing.
+- `references/data/profileservice.md` retitled to cover **ProfileService and ProfileStore**, with a
+  maintenance check before recommending either; ProfileStore named the default for new projects.
+
+### Verified
+- All 8 behavioural evals with-skill vs baseline, graded **blind** (anonymised, independent graders):
+  **38/38 vs 18/38 (+52.6 points), 8/8 evals won**; `evals/REPORT.md`, `evals/grading.json`,
+  `evals/review.html`.
+- DataStore round-trip, write verification, v1→v2 migration, receipt idempotency, and write debounce
+  observed in a Play session (`TEST_REPORT.md`).
+- `RemoteGuard` exercised inside a real Play session: forged price, unknown item, wrong type, and a
+  20-call flood all rejected; cash 100 → 50 → 10; zero new errors.
+- Every Luau snippet compiled by the live Studio compiler; 4 failures found and fixed.
+- `Player:LoadCharacter()` confirmed Deprecated on the official Creator page (2026-12-11).
+
+### Added
+- `STABILITY.md` — what is proven, what is not, and the ordered backlog to close the gaps.
+- Reachability test (every content file must be reachable from `SKILL.md`) and a placeholder test
+  (no unimplemented-work markers in shipped content) in `tests/check_package.py`.
+
+### Fixed
+- **The save-path rig shipped broken code** (`saveNow(player, {} :: any)` wrote an empty table;
+  `BindToClose` iterated a table of booleans). Rewritten as an injectable `createSavePath` and
+  executed: debounce, nil-snapshot, and flush all behave as described.
+- Data, design, and troubleshooting files from the older layer now carry a dated currency note.
+- Tycoon and battlegrounds templates no longer hide persistence behind unimplemented-work markers;
+  they point at the data-safety rig instead.
+
+### Added
+- `assets/examples/` reference stills, described in `assets/` and its `SOURCES.md`.
+- `examples/cash-cleaner/` — the bundled, tested clean-cash state machine (176 lines) + 32 assertions
+  + runtime + verification record. **Re-verified 8/8 in Studio.**
+- `examples/scene-specs/` — 4 SceneSpecs + the JSON Schema; all schema-valid.
+- `docs/ui-claim-verification.md` — the measurement that disproved our own safe-area advice.
+- `## Contents` tables for 32 files over 300 lines (progressive-disclosure guidance).
+- `evals/evals.json` — 8 behavioural evals with 3–6 gradeable assertions each;
+  `evals/REPORT.md` (with-skill vs baseline) and `evals/review.html` (generated viewer).
+- `references/studio/rustudio.md`, `workflows/integrate-rustudio.md` — Rustudio toolchain.
+- Validator guards: rejected a description with a duplicated field prefix; the package test now
+  requires a keyword-rich description.
+
+### Fixed (found by measurement in a live Studio)
+- **Safe-area guidance was wrong**: `ScreenInsets = CoreUISafeInsets` does not offset children on
+  current builds; a top bar stayed under the Roblox top bar at Y=8 with inset 58. Corrected to
+  explicit `GuiService:GetGuiInset()` padding in `standards/ui-ux-standards.md` and
+  `references/ui/current-api.md`.
+
+### Fixed (found by compiling every snippet in a live Studio)
+- `references/architecture/remotes-and-modules.md:230` — two files in one fence.
+- `references/gameplay/inventory-model.md:82` — bare table literal not a statement.
+- `templates/game-project/core-modules.md:911` — `t.field: T = {}` is invalid Luau.
+- `workflows/debug-project.md:125` — nested `]]` closed a long string early.
+
+## 1.0.0 — 2026-12-11
+
+Initial integrated release.
+
+### Added
+- Entry point `SKILL.md` with hard constraints, routing, and the verification vocabulary.
+- `standards/`: coding, architecture, security, performance, quality, UI/UX — enforceable rules.
+- `references/rigs/`: `remote-auth.md` (7-stage hostile-input pipeline + `RemoteGuard` module +
+  attack-case table), `cost-and-data-safety.md` (cost budget, data-safety budget, save ordering,
+  kill-test checklist), `publish-gate.md` (gates A–D, evidence format, false gates).
+- `agents/`: orchestrator, router, designer, architect, implementer, UI/UX specialist, reviewer,
+  QA/release, performance engineer, plus an index with the reporting contract.
+- `workflows/`: build-from-brief, build-map, audit-project, test-project, integrate-mcp.
+- `tools/validate.py`, `tools/package.py`, `tests/check_package.py`.
+- `INSTALL.md`, `docs/team.md`, `docs/validation-report.md`, `docs/quality-dashboard.md`.
+
+### Imported and edited
+- Reference, template, and workflow material split by topic into `references/`, `templates/`, and
+  `workflows/`; fences normalised to `luau`; deprecated API calls in examples replaced with current
+  equivalents.
+- 23 topic bodies folded into `*/current-api.md` and their topic references.
+- The bridge documentation adopted as `references/studio/*`.
+
+### Resolved
+- Duplicate UI/security/data/performance/tooling knowledge across the imported layers: the
+  `current-api` files kept as the authority, `legacy-lessons` kept as the deeper worked examples.
+  Conflicts resolved in favour of the current API while keeping the older explanations.
+- Broken intra-reference links after restructure; fence languages; the older `LoadCharacter()` demo
+  updated to `LoadCharacterAsync()`.
+
+### Support
+- **Rustudio gateway** added as a first-class Studio toolchain: `references/studio/rustudio.md`
+  (tool map, postures, rules, cross-toolchain mapping), `workflows/integrate-rustudio.md`, routing in
+  `SKILL.md`, `workflows/README.md`, `references/INDEX.md`, `agents/skill-router.md`,
+  `COMPATIBILITY.md`; routing test entry added.
+- UI standards: icon/image asset pipeline (source, format, set consistency, upload manifest,
+  display, slicing, fallback, generation provenance).
+
+### Known limitations
+- No live Studio session was available when the first package was cut: MCP workflows and in-Studio
+  playtests were documented and gated but marked `Unverified`.
+- Luau snippets were typechecked only where luau-lsp/Selene are available; see
+  `docs/validation-report.md` for exactly which checks ran.

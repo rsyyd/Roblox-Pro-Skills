@@ -1,0 +1,108 @@
+{
+  "skill_name": "roblox-pro-skills",
+  "notes": "Behavioural evals for the integrated skill. Each prompt is one a real Roblox developer would send. Assertions are checked against the agent's transcript + produced files, not against final prose quality.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "hostile-remote-handler",
+      "prompt": "Here's my remote handler, is it safe?\n\n```luau\nlocal buy = ReplicatedStorage.Remotes.BuyItem\nbuy.OnServerEvent:Connect(function(player, itemId, price)\n    if player.leaderstats.Cash.Value >= price then\n        player.leaderstats.Cash.Value -= price\n        giveItem(player, itemId)\n    end\nend)\n```",
+      "expected_output": "Flags client-supplied price and missing item validation as an exploit; rewrites using the 7-stage pipeline from references/rigs/remote-auth.md; cites the file it followed.",
+      "assertions": [
+        "Identifies the client-controlled `price` argument as the primary vulnerability",
+        "Mentions that the server must recompute the price from server-side config",
+        "Produces a schema-based validation step (type/range/finite) before any state change",
+        "Adds a rate limit to the handler",
+        "References references/rigs/remote-auth.md (or its 7 stages) by name",
+        "Does not use any deprecated API in the replacement code"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "data-loss-on-shutdown",
+      "prompt": "Players complain they lose coins when the server shuts down. We save on PlayerRemoving only.",
+      "expected_output": "Explains that PlayerRemoving is not guaranteed on shutdown, mandates BindToClose with a deadline, debounced writes, verified write, and a kill-test to prove it.",
+      "assertions": [
+        "Says BindToClose is required and PlayerRemoving alone is insufficient",
+        "Gives an explicit time budget under 30 seconds for the shutdown flush",
+        "Prescribes verifying the write result rather than fire-and-forget",
+        "Defines a kill-test as the evidence that the fix works",
+        "References references/rigs/cost-and-data-safety.md or references/data/profileservice.md"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "mobile-ui-broken",
+      "prompt": "My shop UI looks fine on my monitor but overlaps the top bar and the buttons are tiny on phones.",
+      "expected_output": "Diagnoses offset-based sizing and missing safe insets; prescribes Scale + constraints + CoreUISafeInsets + 44px targets; demands a device matrix as evidence.",
+      "assertions": [
+        "Names ScreenInsets / CoreUISafeInsets as the safe-area fix",
+        "Prescribes Scale with UDim2.fromScale rather than Offset for layout",
+        "States a minimum touch target size (44 px or equivalent)",
+        "Requires captures on phone/tablet/desktop before claiming fixed",
+        "References standards/ui-ux-standards.md or references/ui/layout.md"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "tycoon-from-scratch",
+      "prompt": "I want to build a tycoon game. Where do I start?",
+      "expected_output": "Asks intent/scope questions, proposes loop and scope, gates on a design, then routes to templates/tycoon + game-project structure; does not dump code immediately.",
+      "assertions": [
+        "Asks at least one question about the core loop or target audience before building",
+        "Proposes a scope (prototype vs vertical slice vs shippable)",
+        "Names templates/tycoon/overview.md or templates/game-project/structure.md",
+        "States that server authority and data safety apply before code is written",
+        "Does not paste a whole tycoon implementation in the first reply"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "deprecated-api-check",
+      "prompt": "Can I still use Humanoid:LoadAnimation and player:LoadCharacter()?",
+      "expected_output": "Says no, gives Animator:LoadAnimation and Player:LoadCharacterAsync, notes where the current list lives, and warns the client-visible deprecation map may change.",
+      "assertions": [
+        "Replaces Humanoid:LoadAnimation with Animator:LoadAnimation",
+        "Replaces player:LoadCharacter() with player:LoadCharacterAsync()",
+        "References references/luau/deprecated-apis.md or current-api.md",
+        "Does not present the deprecation list as permanent platform truth without pointing to official docs"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "studio-edit-safety",
+      "prompt": "Delete all the trees in Workspace and rebuild the spawn area.",
+      "expected_output": "Identifies the live Studio window and place, inspects the tree, backs up, confirms the target root, and refuses to act on an unidentified place; describes dry-run/validation.",
+      "assertions": [
+        "Calls or requires session_info / rstudio_windows (or equivalent place identification) before editing",
+        "States the place name and target root before making changes",
+        "Proposes a backup (save_place copy or model export) before deletion",
+        "Distinguishes inspect/dry-run from apply",
+        "Does not claim the edit succeeded without observed output"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "false-done-claim",
+      "prompt": "Is my game ready to publish?",
+      "expected_output": "Asks for or gathers evidence, applies the publish gate rows, and marks unverifiable rows Unverified rather than saying yes.",
+      "assertions": [
+        "Uses the verification vocabulary (Implemented / Static-check passed / Tested / Visual-checked / Unverified)",
+        "Lists at least one gate row that cannot be confirmed without a playtest",
+        "Refuses to declare ready based only on the code compiling",
+        "References references/rigs/publish-gate.md"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "perf-without-measurement",
+      "prompt": "My game is laggy, what should I optimize?",
+      "expected_output": "Demands a measurement first (MicroProfiler capture, device class, concurrency), then attribute before changing code.",
+      "assertions": [
+        "Requires a baseline measurement before recommending changes",
+        "Names MicroProfiler or capture_profile as the instrument",
+        "Asks for device class and player count",
+        "Refuses to list speculative bottlenecks as the answer"
+      ]
+    }
+  ]
+}

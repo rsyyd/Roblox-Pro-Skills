@@ -1,0 +1,11 @@
+# Build artifacts
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Generated eval viewer (regenerate with skill-creator's generate_review.py)
+evals/review.html
+
+# Upstream clones used during integration
+/tmp/opencode/

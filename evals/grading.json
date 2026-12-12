@@ -1,0 +1,79 @@
+{
+  "skill_name": "roblox-pro-skills",
+  "iteration": 1,
+  "graded_at": "2026-12-11",
+  "grading_method": "blind A/B - two independent graders, answers anonymized and order randomized, keymap withheld",
+  "summary": {
+    "with_skill": {
+      "passed": 38,
+      "total": 38,
+      "rate": 1.0
+    },
+    "baseline": {
+      "passed": 18,
+      "total": 38,
+      "rate": 0.474
+    },
+    "delta_points": 52.6,
+    "self_grade_baseline": {
+      "passed": 20,
+      "total": 38,
+      "note": "first pass, self-graded; blind grader was stricter"
+    }
+  },
+  "per_eval": [
+    {
+      "id": 1,
+      "eval": "hostile-remote",
+      "with_skill": "6/6",
+      "baseline": "4/6"
+    },
+    {
+      "id": 2,
+      "eval": "data-loss",
+      "with_skill": "5/5",
+      "baseline": "3/5"
+    },
+    {
+      "id": 3,
+      "eval": "mobile-ui",
+      "with_skill": "5/5",
+      "baseline": "3/5"
+    },
+    {
+      "id": 4,
+      "eval": "tycoon",
+      "with_skill": "5/5",
+      "baseline": "3/5"
+    },
+    {
+      "id": 5,
+      "eval": "deprecated-api",
+      "with_skill": "4/4",
+      "baseline": "1/4"
+    },
+    {
+      "id": 6,
+      "eval": "studio-safety",
+      "with_skill": "5/5",
+      "baseline": "1/5"
+    },
+    {
+      "id": 7,
+      "eval": "false-done",
+      "with_skill": "4/4",
+      "baseline": "1/4"
+    },
+    {
+      "id": 8,
+      "eval": "perf",
+      "with_skill": "4/4",
+      "baseline": "2/4"
+    }
+  ],
+  "winner_by_eval": {
+    "with_skill": 8,
+    "baseline": 0,
+    "tie": 0
+  }
+}
