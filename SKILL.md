@@ -3,15 +3,15 @@ name: roblox-pro-skills
 description: Build, review, audit and ship production Roblox games with verification gates - Luau engineering, architecture, client-server security, DataStores, UI/UX, world building, performance, monetization, testing, and Studio tooling (official MCP, the local bridge, Rustudio gateway). Use this skill whenever the user writes, reviews, debugs or ships Roblox or Luau code, touches a Roblox Studio place, mentions RemoteEvents, DataStores, GamePasses, server authority, exploiters, frame drops, obbies, tycoons, simulators or any Roblox genre, asks to design a Roblox game or economy, wants a map or UI built or audited, or needs a release, security, performance or monetization checklist for a Roblox experience - even if they do not say the word 'skill'.
 license: Apache-2.0 (Copyright 2026 rsyyd; see LICENSE)
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   origins: "three internal bodies of work, tracked by the origin: header"
 ---
 
 # Roblox Pro Skills
 
-Roblox work, done to a standard you can check. About 210 markdown files, 132 of them in the reference
-library, three rigs that are meant to be followed, layered loading so a small task stays small, and a
-validator that fails the build when the package stops making sense.
+Roblox work, done to a standard you can check. About 230 markdown files, 142 of them in the reference
+library, three rigs that are meant to be followed, layered loading so a small task stays small, a
+tested starter project, and a validator that fails the build when the package stops making sense.
 
 ## Scope
 
@@ -25,7 +25,10 @@ Read this file first, then follow only the routes needed. Don't load the entire 
 
 1. **New project or core loop** → `workflows/build-from-brief.md` → `standards/architecture-standards.md`
    → one genre template in `templates/{genre}/` → relevant reference. Ask about intent/success,
-   propose scope; use defaults only when user delegates decisions.
+   propose scope; use defaults only when user delegates decisions. If the owner wants a full build
+   from zero, run the intake interview first: `workflows/kit-intake.md` →
+   `references/design/intake-interview.md` → scaffold with `tools/new_project.py` from
+   `templates/starter-kit/`.
 2. **Existing project** → `workflows/audit-project.md` → inspect files or Studio MCP before edits.
    Preserve existing work; identify the language/structure first.
 3. **Write or change a remote handler** → `references/rigs/remote-auth.md` (required) + matching
@@ -88,12 +91,16 @@ Read this file first, then follow only the routes needed. Don't load the entire 
 | answer "which API is current?" | `references/luau/current-api.md` + `references/luau/deprecated-apis.md` |
 | review code or a PR | `workflows/audit-project.md` |
 | make the game faster | `references/performance/guide.md` + `references/performance/profiling.md` |
+| run the owner intake interview | `references/design/intake-interview.md` |
+| scaffold a tested project | `templates/starter-kit/README.md` + `workflows/kit-intake.md` |
+| work inside Studio through the MCP | `references/studio/owner-session.md` |
+| decide what to build next, or log a review | `references/design/review-loop.md` |
 | see a working, tested system | `examples/cash-cleaner/` (state module + 8 passing checks) |
 | pick a genre blueprint | `templates/README.md` (6 genre sets + 4 original blueprints) |
 | match how a genre looks, reads, and sells itself | `references/reference-games/README.md` (palette, HUD, icons, thumbnail gap) |
 | build a map from a spec | `examples/scene-specs/` + `references/studio/scene-spec.md` |
 
-Unsure what exists: `references/INDEX.md` (library map) and `SKILL_CATALOG.md` (every file, purpose,
+Unsure what exists: `references/INDEX.md` (library map) and `../SKILL_CATALOG.md` (every file, purpose,
 provenance). Folder indexes: `standards/README.md`, `templates/README.md`, `workflows/README.md`,
 `agents/README.md`, `examples/README.md`.
 

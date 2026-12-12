@@ -2,6 +2,9 @@
 
 Deliverables, verification, and honest limits. Build date: 2026-12-11.
 
+> **Historical.** These file counts and archive sizes describe v1.1.0. Current numbers are in `README.md`
+> and `CHANGELOG.md`; the live package is whatever `tools/package.py` last produced.
+
 ## Deliverables
 
 | Deliverable | Path | Verified |

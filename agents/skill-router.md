@@ -9,6 +9,10 @@ Map a request to the smallest set of files that answers it. Return paths; do not
 | Signal in request | Load |
 |---|---|
 | New game / genre / "build me" | `workflows/build-from-brief.md`; genre in `templates/{obby,simulator,tycoon,rpg,horror,battlegrounds}/overview.md` |
+| "Make me a Roblox game" from zero / owner interview | `workflows/kit-intake.md` + `references/design/intake-interview.md` |
+| Scaffold, starter project, Rojo tree | `templates/starter-kit/README.md` + `tools/new_project.py` |
+| Review round, "what next", milestone order | `references/design/review-loop.md` |
+| Work inside Studio through MCP | `references/studio/owner-session.md` |
 | Code won't run / error text | `workflows/debug-project.md` + `references/luau/best-practices.md` |
 | Lag / low FPS / memory | `workflows/optimize-project.md` + `references/performance/guide.md` |
 | Exploit / cheating / remote abuse | `references/rigs/remote-auth.md` + `references/security/remote-validation.md` |

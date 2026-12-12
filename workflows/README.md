@@ -5,6 +5,7 @@ point at lives in `references/`.
 
 | Situation | Workflow |
 |---|---|
+| New game from an idea, with the intake interview and a tested scaffold | [kit-intake.md](kit-intake.md) |
 | New game, feature, or system from an idea | [build-from-brief.md](build-from-brief.md) |
 | Guided genre-driven new game (A-origin, MCP-aware) | [create-new-game.md](create-new-game.md) |
 | Review an existing project before shipping | [audit-project.md](audit-project.md) |

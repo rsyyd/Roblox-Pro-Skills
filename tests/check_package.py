@@ -177,8 +177,10 @@ def test_reachability() -> None:
         queue.extend(refs(p))
 
     content = [p.resolve() for p in ROOT.rglob("*.md")
-               if p.parts[0] in {"references", "templates", "workflows", "standards", "agents",
-                                 "examples", "docs"}]
+               if p.relative_to(ROOT).parts[0] in {"references", "templates", "workflows", "standards",
+                                                    "agents", "examples", "docs"}]
+    check(bool(content), "reachability has content to walk; a path bug here would pass silently")
+    check(len(seen) > 100, f"reachability walked more than the entry point ({len(seen)} files)")
     unreachable = [p for p in content if p not in seen]
     check(not unreachable,
           "all content reachable from SKILL.md (orphans: "

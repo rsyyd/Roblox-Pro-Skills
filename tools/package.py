@@ -24,6 +24,7 @@ EXCLUDE_DIRS = {"__pycache__", "node_modules", ".git", "dist", ".check"}
 EXCLUDE_FILES = {".DS_Store", ".pyc", "review.html"}
 SKILL_PAYLOAD = [
     "SKILL.md", "README.md", "INSTALL.md", "LICENSE", "CHANGELOG.md", "STABILITY.md",
+    "SKILL_CATALOG.md",
     "references", "templates", "workflows", "standards", "agents", "tools", "tests", "docs",
     "evals", "examples", "assets",
 ]

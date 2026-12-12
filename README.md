@@ -5,7 +5,7 @@ rather than demo. Luau, architecture, security, data safety, UI, world building,
 performance, testing, monetization, and Studio tooling — with gates that ask for evidence instead of
 confidence.
 
-- **213 markdown files** (132 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
+- **230 markdown files** (142 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
   and a deep library pulled in only when a task needs it.
 - Every file carries an `origin:` header naming the body of work it belongs to. One licence covers
   the package: Apache-2.0, in `LICENSE`.
@@ -22,6 +22,14 @@ confidence.
   set of status words).
 - **Three Studio toolchains** are supported: the official Studio MCP, the local bridge, and the
   Rustudio gateway (`references/studio/rustudio.md`).
+- **A tested starter kit** in `templates/starter-kit/` plus `tools/new_project.py`: Rojo tree, every
+  number in Config, one `Net.luau`, a DataService with retries and migration, a server-authoritative
+  purchase, and Lune tests. `bash tools/check_all.sh` must print `ALL CHECKS PASSED` before a slice
+  counts as built.
+- **The owner-facing loop**: an intake interview (`references/design/intake-interview.md`), a one-screen
+  brief to approve (`templates/game-project/GAME_BRIEF.md`), a LOCKED list against unrequested
+  changes, a review log, a placeholder list, and a mistake file that names the rule each failure
+  produced (`references/design/review-loop.md`).
 - Validation and packaging you can run yourself: `tools/validate.py`, `tools/package.py`,
   `tests/check_package.py`.
 - Ships as a folder, a ZIP, and a `.skill` archive. `INSTALL.md` covers all three.
@@ -44,6 +52,7 @@ confidence.
 | Rig implementations | `references/rigs/` |
 | Genre and project templates | `templates/` |
 | Validation, packaging | `tools/`, `tests/` |
+| Intake, scaffold, project start | `workflows/kit-intake.md`, `templates/starter-kit/` |
 | Runnable examples, actually tested | `examples/` |
 | Images and screenshots | `assets/` |
 | Package design and decisions | `docs/` |

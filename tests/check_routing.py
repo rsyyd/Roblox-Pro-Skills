@@ -65,6 +65,22 @@ ROUTES: dict[str, list[str]] = {
                          "workflows/code-review.md"],
     "ui icons": ["standards/ui-ux-standards.md", "references/ui/foundations.md",
                  "references/studio/rustudio.md"],
+    "make me a roblox game": ["workflows/kit-intake.md", "references/design/intake-interview.md",
+                              "templates/game-project/GAME_BRIEF.md"],
+    "scaffold project": ["templates/starter-kit/README.md", "workflows/kit-intake.md",
+                         "references/architecture/service-layer.md"],
+    "hud and tutorial": ["references/ui/hud-and-tutorial.md", "standards/ui-ux-standards.md"],
+    "game feel": ["references/gameplay/game-feel.md", "references/ui/input.md",
+                  "references/rigs/remote-auth.md"],
+    "balance economy": ["references/monetization/economy-balance.md",
+                        "references/design/core-loops.md"],
+    "leaderboard and events": ["references/networking/social-and-events.md",
+                               "references/data/ordered-and-cross-server.md"],
+    "store page": ["references/monetization/publishing-store.md", "references/rigs/publish-gate.md"],
+    "import models": ["references/world/art-and-audio-pipeline.md",
+                      "references/reference-games/README.md"],
+    "owner review round": ["references/design/review-loop.md", "templates/game-project/REVIEW_NOTES.md"],
+    "studio session": ["references/studio/owner-session.md", "references/studio/mcp-orchestration.md"],
 }
 
 

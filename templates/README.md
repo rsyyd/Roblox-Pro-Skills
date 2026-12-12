@@ -48,6 +48,11 @@ spec: what to copy, what to avoid, and what the thumbnail is allowed to promise.
 
 ## Project skeleton
 
+- [game-project/GAME_BRIEF.md](game-project/GAME_BRIEF.md) — the brief the intake interview fills in
+- [game-project/AGENT_RULES.md](game-project/AGENT_RULES.md) — LOCKED list and per-change rules
+- [game-project/REVIEW_NOTES.md](game-project/REVIEW_NOTES.md) — every owner review item, ticked off
+- [game-project/PLACEHOLDERS.md](game-project/PLACEHOLDERS.md) — what is still a stand-in
+- [starter-kit/README.md](starter-kit/README.md) — tested project: Rojo, Config, Net, DataService, Lune tests
 - [game-project/structure.md](game-project/structure.md) — folder tree and placement rules
 - [game-project/core-modules.md](game-project/core-modules.md) — GameManager/DataManager/RemoteHandler
 - [game-project/mcp-instructions.md](game-project/mcp-instructions.md) — scaffold through MCP

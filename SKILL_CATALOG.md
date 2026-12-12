@@ -99,6 +99,9 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `references/design/core-loops.md` | legacy-lessons | Game Design: Core Loops — Core loop design and retention mechanics for the Roblox platform. |
 | `references/design/difficulty-social.md` | legacy-lessons | Game Design: Difficulty Social — Difficulty curves, social systems, and live update strategy. |
 | `references/design/genres-ftue.md` | legacy-lessons | Game Design: Genres Ftue — Genre selection and first-time-user experience design. |
+| `references/design/intake-interview.md` | authored | Intake interview: the R0-R10 question bank that runs before game code. |
+| `references/design/market-fit.md` | authored | Choosing a niche: measured market data, read with its limits. |
+| `references/design/review-loop.md` | authored | Review loop, milestone order, and the mistake file. |
 
 ## references/gameplay
 
@@ -118,6 +121,7 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `references/gameplay/systems-progression.md` | current-api | Progression recipes — Progression, leveling, and reward notes (current API). |
 | `references/gameplay/systems-rounds.md` | current-api | Round-based game loop — Round-system notes (current API). |
 | `references/gameplay/trading-shop.md` | legacy-lessons | Gameplay: Trading Shop — Trade handshake protocol (atomic, two-phase) and shop purchase validation. |
+| `references/gameplay/game-feel.md` | authored | Game feel: the control contract, physics rules, camera. |
 
 ## references/luau
 
@@ -141,6 +145,8 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `references/monetization/current-api.md` | current-api | Roblox monetization — Monetization rules kept current (2026 API). |
 | `references/monetization/gamepasses-products.md` | legacy-lessons | Monetization: Gamepasses Products — GamePasses, Developer Products, and ProcessReceipt correctness. |
 | `references/monetization/pricing-ethics.md` | legacy-lessons | Monetization: Pricing Ethics — Pricing, DevEx math, premium payouts, ads, and ethical monetization. |
+| `references/monetization/economy-balance.md` | authored | Economy: balance by probe, plus the design rules. |
+| `references/monetization/publishing-store.md` | authored | Publishing, Creator Hub settings, store page, go-live list. |
 
 ## references/networking
 
@@ -153,6 +159,7 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `references/networking/patterns.md` | current-api | Networking patterns — Networking patterns and remote modules. |
 | `references/networking/players-teams.md` | legacy-lessons | Networking: Players Teams — Player lifecycle, join/leave handling, and team assignment. |
 | `references/networking/teleport.md` | legacy-lessons | Networking: Teleport — TeleportService, reserved servers, and safe teleport flows. |
+| `references/networking/social-and-events.md` | authored | Leaderboards, multiplayer presentation, live events. |
 
 ## references/npc-ai
 
@@ -218,6 +225,7 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `references/studio/protocol.md` | studio-bridge | Protocol — Bridge HTTP/plugin protocol details. |
 | `references/studio/rustudio.md` | authored | Studio Toolchain: Rustudio |
 | `references/studio/scene-spec.md` | studio-bridge | SceneSpec — SceneSpec format for declarative map builds. |
+| `references/studio/owner-session.md` | authored | Studio session workflow: MCP abilities, sync, checklists. |
 
 ## references/teleport
 
@@ -266,12 +274,14 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `references/ui/layout.md` | legacy-lessons | UI: Layout — Layout systems (list/grid/page/flex), Scale vs Offset, responsive and safe-area rules. |
 | `references/ui/patterns.md` | legacy-lessons | UI: Patterns — Reusable UI patterns (HUD, shop, inventory grid, toasts, modals) plus anti-patterns. |
 | `references/ui/styling-frameworks.md` | current-api | UI styling and declarative frameworks — UI styling and framework options (React-lua, Fusion, Vide). |
+| `references/ui/hud-and-tutorial.md` | authored | HUD table rules and the accepted tutorial pattern. |
 
 ## references/world
 
 | File | Origin | Purpose |
 |---|---|---|
 | `references/world/current-api.md` | current-api | World building with code — World-building rules: terrain, lighting, art direction, scale. |
+| `references/world/art-and-audio-pipeline.md` | authored | Asset sources, batch import, fit across many models, audio. |
 
 ## standards
 
@@ -300,6 +310,10 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `templates/game-project/manual-setup.md` | legacy-lessons | Game Project Template: Manual Setup — Manual scaffolding in Studio without MCP, plus extension points. |
 | `templates/game-project/mcp-instructions.md` | legacy-lessons | Game Project Template: Mcp Instructions — Scaffolding the project through MCP Studio tools. |
 | `templates/game-project/structure.md` | legacy-lessons | Game Project Template: Structure — Canonical project folder structure and placement rules. |
+| `templates/game-project/AGENT_RULES.md` | authored | Project rules: LOCKED list, permissions, per-change checklist. |
+| `templates/game-project/GAME_BRIEF.md` | authored | The blank brief the intake interview fills in. |
+| `templates/game-project/PLACEHOLDERS.md` | authored | Placeholder register and labelling rules. |
+| `templates/game-project/REVIEW_NOTES.md` | authored | Review log format, in the owner's words. |
 
 ## templates/horror
 
@@ -366,6 +380,12 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `templates/tycoon/overview.md` | legacy-lessons | Tycoon: Overview — Tycoon genre: audience, scope, and architecture blueprint. |
 | `templates/tycoon/systems.md` | legacy-lessons | Tycoon: Systems — Tycoon core systems: droppers, buttons, purchases, plot cloning. |
 
+## templates/starter-kit
+
+| File | Origin | Purpose |
+|---|---|---|
+| `templates/starter-kit/README.md` | authored | Starter kit: contents and the five rules it encodes. |
+
 ## workflows
 
 | File | Origin | Purpose |
@@ -383,4 +403,5 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `workflows/security-audit.md` | legacy-lessons | Security Audit Workflow |
 | `workflows/ship-game.md` | legacy-lessons | Publish Checklist |
 | `workflows/test-project.md` | authored | Workflow: Test Project |
+| `workflows/kit-intake.md` | authored | Workflow: Kit Intake and Scaffold - questions to tested project. |
 

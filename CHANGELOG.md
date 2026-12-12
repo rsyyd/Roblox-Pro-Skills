@@ -2,6 +2,49 @@
 
 All changes to this skill package. Dates are local (UTC+0).
 
+## 1.6.0 — 2026-12-12
+
+The build path from zero: an owner interview, a tested scaffold, and the review loop that keeps a
+project from drifting away from what was asked.
+
+### Added
+- `workflows/kit-intake.md` — setup checks, the interview rounds, brief sign-off, scaffold, and the
+  first-session vertical slice.
+- `references/design/intake-interview.md` — the R0–R10 question bank, with the failure each question
+  prevents, plus the "always, no question needed" rules.
+- `references/design/review-loop.md` — milestone order, the seven-step change loop, and a mistake file
+  of 50+ entries, each with the rule it produced.
+- `references/design/market-fit.md` — niche evidence for a small team: what the measured sample of about
+  42,000 games says, and the four limits on reading it.
+- `templates/starter-kit/` and `tools/new_project.py` — a runnable Rojo project: `Config/` for every
+  number, one `Net.luau`, `DataService` with retries, autosave, shutdown save and migration, a
+  server-authoritative purchase with a rate limit, a code-built HUD, and Lune tests. Verified end to
+  end in this environment: `rojo build`, `selene` (0 errors), `stylua --check`, and 6 Lune assertions,
+  printing `ALL CHECKS PASSED`.
+- `templates/game-project/` — `GAME_BRIEF.md`, `AGENT_RULES.md` (the LOCKED list), `REVIEW_NOTES.md`, and
+  `PLACEHOLDERS.md`, copied into a new project by the scaffold.
+- `references/gameplay/game-feel.md`, `references/ui/hud-and-tutorial.md`,
+  `references/monetization/economy-balance.md`, `references/monetization/publishing-store.md`,
+  `references/networking/social-and-events.md`, `references/world/art-and-audio-pipeline.md`,
+  `references/studio/owner-session.md` — the working knowledge the loop assumes, including worked
+  control, HUD, tutorial, balance-probe, store-page, leaderboard, and asset-batch examples.
+- Ten routing cases for the new entry points; 36 routes, 91 targets, 0 failures.
+
+### Fixed
+- `tests/check_package.py` reachability test was vacuous: it compared `path.parts[0]` on resolved
+  absolute paths, so the content set was always empty and orphans could never fail. It now uses
+  `relative_to(ROOT)`, and the twelve real orphans it found are linked.
+- Every placeholder code fence and missing `origin:` header in the new material caught by
+  `tools/validate.py` before commit.
+
+### Changed
+- `SKILL.md` route table and "when to read what" point at the intake, scaffold, Studio session, and
+  review loop.
+- `references/INDEX.md`, `templates/README.md`, `workflows/README.md`, `agents/skill-router.md`,
+  `examples/README.md`, `SKILL_CATALOG.md`, and `README.md` updated for the new files and counts
+  (230 markdown, 142 references).
+- `docs/final-report.md` marked historical so its v1.1.0 counts stop posing as current.
+
 ## 1.5.0 — 2026-12-12
 
 Five reference stills per genre template, 55 in total, and a guard that no longer spells out what it
