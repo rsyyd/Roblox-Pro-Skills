@@ -20,10 +20,12 @@ bans.
   dimensions instead of PNG only.
 - The banned-word guard assembles its patterns from code points, so the test file itself contains
   none of the strings it rejects.
+- Repository history squashed to one clean commit. Release pages `v1.1.0`–`v1.4.0` are notes-only and
+  their tags point at the current tree; `v1.5.0` is the only release with downloads.
 
 ### Removed
-- The old release tags and release pages (`v1.1.0`–`v1.4.0`); the repository history is squashed to a
-  single clean commit. Old binaries are archived outside the repository.
+- The old release binaries (`v1.1.0`–`v1.4.0`) and the history behind their tags. The binaries are
+  archived outside the repository.
 
 ## 1.4.0 — 2026-12-12
 
