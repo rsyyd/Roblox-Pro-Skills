@@ -5,7 +5,7 @@ rather than demo. Luau, architecture, security, data safety, UI, world building,
 performance, testing, monetization, and Studio tooling — with gates that ask for evidence instead of
 confidence.
 
-- **230 markdown files** (142 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
+- **232 markdown files** (144 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
   and a deep library pulled in only when a task needs it.
 - Every file carries an `origin:` header naming the body of work it belongs to. One licence covers
   the package: Apache-2.0, in `LICENSE`.
@@ -30,6 +30,9 @@ confidence.
   brief to approve (`templates/game-project/GAME_BRIEF.md`), a LOCKED list against unrequested
   changes, a review log, a placeholder list, and a mistake file that names the rule each failure
   produced (`references/design/review-loop.md`).
+- **Market evidence you can regenerate**: `tools/market_probe.py` measures a niche from live data
+  (CCU, top-3 concentration, liveness, favourite rate), and `references/design/market-remeasure.md`
+  documents the procedure and its limits, so no market number has to be taken on trust.
 - Validation and packaging you can run yourself: `tools/validate.py`, `tools/package.py`,
   `tests/check_package.py`.
 - Ships as a folder, a ZIP, and a `.skill` archive. `INSTALL.md` covers all three.

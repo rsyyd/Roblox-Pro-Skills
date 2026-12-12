@@ -2,6 +2,30 @@
 
 All changes to this skill package. Dates are local (UTC+0).
 
+## 1.6.1 — 2026-12-12
+
+Measure a niche yourself, and the prompts that open each phase.
+
+### Added
+- `tools/market_probe.py` — walks the Explore search, follows `pageToken`, fetches details in batches of
+  50, and reports total CCU, top-3 and top-10 share, liveness tiers, the favourite-to-visit ratio, and
+  the sub-genres by CCU. Stdlib only; writes nothing outside `--out`. Verified live: `--query obby
+  --pages 2` measured 80 games, 180,920 CCU, top-3 share 21.2%, relevance 67.5%.
+- A **relevance** check, because Roblox search pads thin results. A nonsense query still returned 40
+  games and 1.8 million concurrent players with a confident concentration figure; the probe now reports
+  the share of returned games whose name matches the query, and warns under 45%.
+- `references/design/market-remeasure.md` — the procedure behind that script: the two endpoints, the
+  dedupe rule, the formulas, how to read each shape, and the cautions. Including the one that matters:
+  both endpoints are undocumented, so a failure is reported, never filled in with guessed numbers.
+- `references/design/prompt-library.md` — copy-paste prompts for intake, scaffold, vertical slice,
+  review round, and publish. Each names the route files so the prompt stays short.
+
+### Changed
+- `references/design/market-fit.md` now points at the re-measure recipe instead of standing as the only
+  source of market numbers.
+- `SKILL.md`, `references/INDEX.md`, and `SKILL_CATALOG.md` route to the new files. `tests/check_routing.py`
+  covers both topics: 38 routes, 97 targets.
+
 ## 1.6.0 — 2026-12-12
 
 The build path from zero: an owner interview, a tested scaffold, and the review loop that keeps a

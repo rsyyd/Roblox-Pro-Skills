@@ -81,6 +81,10 @@ ROUTES: dict[str, list[str]] = {
                       "references/reference-games/README.md"],
     "owner review round": ["references/design/review-loop.md", "templates/game-project/REVIEW_NOTES.md"],
     "studio session": ["references/studio/owner-session.md", "references/studio/mcp-orchestration.md"],
+    "pick a niche": ["references/design/market-fit.md", "references/design/market-remeasure.md",
+                     "tools/market_probe.py"],
+    "phase prompt": ["references/design/prompt-library.md", "workflows/kit-intake.md",
+                     "references/design/review-loop.md"],
 }
 
 

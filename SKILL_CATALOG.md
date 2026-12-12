@@ -101,7 +101,9 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `references/design/genres-ftue.md` | legacy-lessons | Game Design: Genres Ftue — Genre selection and first-time-user experience design. |
 | `references/design/intake-interview.md` | authored | Intake interview: the R0-R10 question bank that runs before game code. |
 | `references/design/market-fit.md` | authored | Choosing a niche: measured market data, read with its limits. |
+| `references/design/market-remeasure.md` | authored | Re-measure a niche live: endpoints, procedure, formulas, cautions. |
 | `references/design/review-loop.md` | authored | Review loop, milestone order, and the mistake file. |
+| `references/design/prompt-library.md` | authored | Copy-paste prompts for the five build phases, each naming its route. |
 
 ## references/gameplay
 

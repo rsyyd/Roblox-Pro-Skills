@@ -48,6 +48,12 @@ titles before building past the vertical slice.
   visits, not players.
 - Track the first sixty seconds. Every niche decision after launch should answer to that funnel.
 
+## Replace the snapshot with today's numbers
+
+This page is a dated snapshot. Before committing to a niche, measure it again with
+`tools/market_probe.py`; the procedure, the endpoints, the formulas, and the cautions are in
+`market-remeasure.md`.
+
 ## How this becomes a brief
 
 Use the niche table to answer R1 in `references/design/intake-interview.md`, then use the genre dossiers in

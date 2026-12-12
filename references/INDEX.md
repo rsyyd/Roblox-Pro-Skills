@@ -21,7 +21,9 @@ Task-focused entry points. Load a topic file, not the whole folder.
   `monetization/publishing-store.md`
 - Studio toolchains: `studio/` — official MCP, the local Studio bridge, **Rustudio gateway** (`rustudio.md`), SceneSpec, protocol, safety, troubleshooting
 - Design: `design/` (core loops, genres/FTUE, difficulty/social, standards, niche data in `market-fit.md`, the intake interview, the review loop)
-- Niche data and who to build for: `design/market-fit.md`
+- Niche data and who to build for: `design/market-fit.md`; re-measure live with
+  `design/market-remeasure.md` + `../tools/market_probe.py`
+- Copy-paste prompts per phase: `design/prompt-library.md`
 - Briefs and start points: `../templates/game-project/` — `GAME_BRIEF.md`, `AGENT_RULES.md`,
   `REVIEW_NOTES.md`, `PLACEHOLDERS.md`; the tested scaffold is `../templates/starter-kit/README.md`
 - Genre look: `reference-games/` — one dossier per template: the reference game, palette sampled from
