@@ -89,3 +89,14 @@ The old version failed on the exact points the new reference exists to settle:
 Raw grading with evidence: `evals/grading-blender.json`. The new reference also adds the audit script
 `tools/audit_blender_asset.py`, which fails on over 20,000 triangles, non-manifold edges, loose
 geometry, multiple UV sets, UVs outside 0:1, unapplied scale, and more than four influences per vertex.
+
+The audit was executed in Blender 4.3.2, not only compiled:
+
+| Input | Result |
+|---|---|
+| Clean 4-stud cube, transforms applied, one UV set | `0 failure(s)`, exit 0 |
+| Plane with boundary edges, two UV layers, scale 2, five influences per vertex | `4 failure(s)`, exit 1 |
+
+The four failures named the expected causes: 4 non-manifold edges, 2 UV layers, scale not applied, and
+4 vertices with more than four influences. That is the evidence that the gate fails loudly rather than
+printing a reassuring summary.

@@ -13,7 +13,9 @@ Blender asset pipeline, from blockout to a MeshPart that passes a phone playtest
   fidelity, scene budgets, a failure table, and an evidence-based verification gate.
 - `tools/audit_blender_asset.py` — runs inside Blender and fails on over 20,000 triangles,
   non-manifold or boundary edges, loose geometry, multiple UV sets, UVs outside 0:1, unapplied scale,
-  more than four influences per vertex, and multiple material slots.
+  more than four influences per vertex, and multiple material slots. Executed in Blender 4.3.2: a
+  clean cube reports 0 failures and exits 0; a deliberately broken plane reports four failures
+  (non-manifold, two UV layers, unapplied scale, five influences) and exits 1.
 - `SKILL.md` route, `workflows/build-map.md` hand-off, and `references/INDEX.md` / `SKILL_CATALOG.md`
   entries for the new reference.
 - Eval 9 (`blender-asset-pipeline`) covering a natural "can you make me a low-poly asset" request.
