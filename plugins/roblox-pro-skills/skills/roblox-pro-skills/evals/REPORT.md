@@ -1,8 +1,11 @@
 # Eval Report
 
-Run 2026-12-11 with the skill-creator process. All 8 behavioural evals executed with-skill and
-baseline; transcripts saved; grading in `evals/grading.json`; visual reviewer in `evals/review.html`
-(generated with skill-creator's `eval-viewer/generate_review.py`).
+Run 2026-12-11 with the skill-creator process. The original benchmark ran 8 behavioural evals
+with-skill and baseline; transcripts saved; grading in `evals/grading.json`; visual reviewer in
+`evals/review.html` (generated with skill-creator's `eval-viewer/generate_review.py`).
+
+Eval 9 (Blender asset pipeline) was added in 1.6.4 and is reported separately below. It was not part
+of the original 8-eval blind benchmark, so the 38/38 result is left intact.
 
 ## Result
 
@@ -62,3 +65,27 @@ and pretends to act on Studio without identifying the place (6).
   real throttling, 100-player shutdown) is still not executed.
 - No second iteration: the deltas were large and the failures were baseline-side, so a rewrite pass
   was not justified. Re-run when a real user reports the skill mis-answering.
+
+## Eval 9 — Blender asset pipeline (1.6.4)
+
+Added when the skill gained `references/world/blender-pipeline.md`. Prompt: a user has a custom
+low-poly food truck whose FBX imports gigantic, lying on its side, with the texture missing. Graded
+blind against the 1.6.3 skill: answers anonymized, one independent grader, assertions only.
+
+| | with-skill (1.6.4) | old skill (1.6.3) |
+|---|---|---|
+| Assertions passed | **9 / 9** | 3 / 9 |
+
+The old version failed on the exact points the new reference exists to settle:
+
+- It recommended **`All Local`** and explicitly rejected `FBX Units Scale`, which is the opposite of
+  Roblox's official export setting and reproduces the giant-model bug.
+- It used **`-Z Forward`** where Roblox documents `Z Forward`.
+- It asserted a **10,000-triangle** ceiling instead of the official **20,000**.
+- It never gave a known-size control object, so "the bounding box looks right beside a character"
+  remained an eyeball check.
+- It never required an in-zone visual check, and it had no audit tool or Blender reference to cite.
+
+Raw grading with evidence: `evals/grading-blender.json`. The new reference also adds the audit script
+`tools/audit_blender_asset.py`, which fails on over 20,000 triangles, non-manifold edges, loose
+geometry, multiple UV sets, UVs outside 0:1, unapplied scale, and more than four influences per vertex.

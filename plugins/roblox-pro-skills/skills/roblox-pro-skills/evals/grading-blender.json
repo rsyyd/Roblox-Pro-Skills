@@ -1,0 +1,105 @@
+{
+  "eval_id": 9,
+  "eval_name": "blender-asset-pipeline",
+  "graded_at": "2026-12-13",
+  "grading_method": "blind grader; answers anonymized and order randomized; A = old skill (1.6.3), B = new skill (1.6.4); assertions only",
+  "result": {
+    "with_skill": 9,
+    "old_skill": 3,
+    "total": 9
+  },
+  "old_skill": [
+    {
+      "text": "Sets FBX Transform > Apply Scalings to FBX Unit Scale and explains 1 Blender unit = 1 stud.",
+      "passed": false,
+      "evidence": "Table sets `Transform > Apply Scalings | **All Local** \u2014 not \"FBX Units Scale\"`; the 1 BU = 1 stud rule is stated, but the required scaling option is explicitly rejected."
+    },
+    {
+      "text": "Sets export Forward to Z and Up to Y, then Studio import World Forward Front and World Up Top.",
+      "passed": false,
+      "evidence": "Export table uses `-Z Forward / Y Up` (not `Z Forward`); Studio `World Forward | Front` and `World Up | Top` are correct, but the export forward axis is the wrong value."
+    },
+    {
+      "text": "Tells the user to apply object transforms (scale 1,1,1) before exporting.",
+      "passed": true,
+      "evidence": "`Before export: **Ctrl+A > All Transforms** on every object (a hidden 0.01 object scale is the classic 100\u00d7 bug)`."
+    },
+    {
+      "text": "Sets Path Mode to Copy and enables Embed Textures for the missing texture.",
+      "passed": true,
+      "evidence": "Export table: `Path Mode | Copy, Embed Textures`."
+    },
+    {
+      "text": "States the 20,000-triangle per-mesh ceiling and gives a lower prop budget.",
+      "passed": false,
+      "evidence": "No 20,000 ceiling; instead `No single MeshPart over 10,000 triangles \u2014 that is the audit flag`. Prop budgets are given, but the named ceiling is absent."
+    },
+    {
+      "text": "Requires verifying the imported Size against a known-size block rather than eyeballing it.",
+      "passed": false,
+      "evidence": "Checklist only asks that the `Properties bounding box reads \u2248 4.4 \u00d7 5.2 \u00d7 9 studs beside a character rig`; no known-size block comparison is required."
+    },
+    {
+      "text": "Requires collision and in-zone visual checks before claiming the asset is done.",
+      "passed": false,
+      "evidence": "Collision is required (`walk into all four sides, jump on the roof, drive into it`) and visual checks under `actual lighting` are listed, but nothing requires placing and checking the truck in its zone."
+    },
+    {
+      "text": "References references/world/blender-pipeline.md or its audit tool by name.",
+      "passed": false,
+      "evidence": "Cites `references/world/art-and-audio-pipeline.md`, `current-api.md`, `rigs/cost-and-data-safety.md`, `rigs/publish-gate.md`; neither `references/world/blender-pipeline.md` nor `tools/audit_blender_asset.py` is named."
+    },
+    {
+      "text": "Does not claim to have modeled or visually verified the asset.",
+      "passed": true,
+      "evidence": "Advisory throughout with no modeling or verification claim; explicitly says `Anything you did not run is Unverified, not \"done\"`."
+    }
+  ],
+  "with_skill": [
+    {
+      "text": "Sets FBX Transform > Apply Scalings to FBX Unit Scale and explains 1 Blender unit = 1 stud.",
+      "passed": true,
+      "evidence": "`Transform > Apply Scalings | **FBX Units Scale**` and `Treat **1 Blender unit = 1 stud**, so a 20-stud truck is 20 units long`."
+    },
+    {
+      "text": "Sets export Forward to Z and Up to Y, then Studio import World Forward Front and World Up Top.",
+      "passed": true,
+      "evidence": "`Transform > Forward | **Z Forward**`, `Transform > Up | **Y Up**`; Studio `World Forward | **Front**`, `World Up | **Top**`."
+    },
+    {
+      "text": "Tells the user to apply object transforms (scale 1,1,1) before exporting.",
+      "passed": true,
+      "evidence": "`Apply transforms with Ctrl+A > All Transforms; scale must read 1, 1, 1.`"
+    },
+    {
+      "text": "Sets Path Mode to Copy and enables Embed Textures for the missing texture.",
+      "passed": true,
+      "evidence": "Export table: `Path Mode | **Copy**` and `Embed Textures | **On**`."
+    },
+    {
+      "text": "States the 20,000-triangle per-mesh ceiling and gives a lower prop budget.",
+      "passed": true,
+      "evidence": "`20,000 is the per-mesh ceiling, not a target`; lower budgets include body `under 3,000 tris` and wheels/awning/menu board/crates `under 500 each`."
+    },
+    {
+      "text": "Requires verifying the imported Size against a known-size block rather than eyeballing it.",
+      "passed": true,
+      "evidence": "`Size proof: in a clean place, measure a 4\u00d71\u00d74-stud block, an R15 dummy, then the truck's Size property. Numbers, not a screenshot.`"
+    },
+    {
+      "text": "Requires collision and in-zone visual checks before claiming the asset is done.",
+      "passed": true,
+      "evidence": "`Visual: in its zone under game lighting` plus `Collision: walk, jump, slide along the counter...`; and `A clean import is Static-check passed, not done.`"
+    },
+    {
+      "text": "References references/world/blender-pipeline.md or its audit tool by name.",
+      "passed": true,
+      "evidence": "`Reference: references/world/blender-pipeline.md; ... tools/audit_blender_asset.py`, and the audit tool is invoked as `blender --background foodtruck.blend --python tools/audit_blender_asset.py`."
+    },
+    {
+      "text": "Does not claim to have modeled or visually verified the asset.",
+      "passed": true,
+      "evidence": "No claim of having modeled or seen the asset; status is explicitly bounded by `never upgrade a row without evidence`."
+    }
+  ]
+}

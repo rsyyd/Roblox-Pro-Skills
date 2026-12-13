@@ -45,6 +45,8 @@ visual review. Keep new work under the managed roots (e.g. `Workspace/MapDrafts`
   are visible before styling.
 - Then pass by pass: structure mass → palette/materials → lighting and atmosphere → props/dressing →
   audio/VFX (wind, particles, birds). One pass changes one concern.
+- Custom meshes for props, vehicles, or landmarks: follow
+  `references/world/blender-pipeline.md` from blockout through FBX import and the audit gate.
 - Mobile budget from the start: stream, merge, LOD; use `references/performance/guide.md`.
 
 ## 5. Composition rules (the part that makes maps feel designed)

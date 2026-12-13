@@ -103,6 +103,23 @@
         "Asks for device class and player count",
         "Refuses to list speculative bottlenecks as the answer"
       ]
+    },
+    {
+      "id": 9,
+      "name": "blender-asset-pipeline",
+      "prompt": "I want a custom low-poly food truck for my Roblox game. I have Blender installed, but every time I export FBX it lands in Studio gigantic and lying on its side, and the texture is missing. What is the correct pipeline?",
+      "expected_output": "Fixes scale and axes with FBX Unit Scale, Forward Z / Up Y, and Front / Top on import; explains 1 unit = 1 stud and applied transforms; embeds textures with Path Mode Copy; keeps the prop under the triangle budget and 20,000 ceiling; requires a size, collision, and in-zone visual check before calling it done; cites references/world/blender-pipeline.md.",
+      "assertions": [
+        "Sets FBX Transform > Apply Scalings to FBX Unit Scale and explains 1 Blender unit = 1 stud",
+        "Sets export Forward to Z and Up to Y, then Studio import World Forward Front and World Up Top",
+        "Tells the user to apply object transforms (scale 1,1,1) before exporting",
+        "Sets Path Mode to Copy and enables Embed Textures for the missing texture",
+        "States the 20,000-triangle per-mesh ceiling and gives a lower prop budget",
+        "Requires verifying the imported Size against a known-size block rather than eyeballing it",
+        "Requires collision and in-zone visual checks before claiming the asset is done",
+        "References references/world/blender-pipeline.md or its audit tool by name",
+        "Does not claim to have modeled or visually verified the asset"
+      ]
     }
   ]
 }

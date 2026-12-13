@@ -9,7 +9,7 @@ The repository is also a Claude plugin marketplace: the plugin root is `plugins/
 this folder is its single skill (`plugins/roblox-pro-skills/skills/roblox-pro-skills/`). See the root
 `README.md` for marketplace installation.
 
-- **232 markdown files** (144 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
+- **233 markdown files** (145 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
   and a deep library pulled in only when a task needs it.
 - Every file carries an `origin:` header naming the body of work it belongs to. One licence covers
   the package: Apache-2.0, in `LICENSE`.
@@ -30,6 +30,9 @@ this folder is its single skill (`plugins/roblox-pro-skills/skills/roblox-pro-sk
   number in Config, one `Net.luau`, a DataService with retries and migration, a server-authoritative
   purchase, and Lune tests. `bash tools/check_all.sh` must print `ALL CHECKS PASSED` before a slice
   counts as built.
+- **A Blender asset pipeline** (`references/world/blender-pipeline.md`): official mesh limits, 1 unit
+  = 1 stud setup, FBX export and Studio import fields, PBR maps, collision fidelity, and
+  `tools/audit_blender_asset.py` to fail the build before a bad mesh reaches a phone.
 - **The owner-facing loop**: an intake interview (`references/design/intake-interview.md`), a one-screen
   brief to approve (`templates/game-project/GAME_BRIEF.md`), a LOCKED list against unrequested
   changes, a review log, a placeholder list, and a mistake file that names the rule each failure

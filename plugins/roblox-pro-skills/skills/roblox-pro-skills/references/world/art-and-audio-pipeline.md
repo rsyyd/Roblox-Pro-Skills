@@ -57,3 +57,6 @@ When cosmetics or upgrades mount on several hulls or characters:
 
 Related: `references/animation/sound-camera.md`, `references/reference-games/README.md`,
 `references/design/review-loop.md`, `templates/starter-kit/README.md`.
+
+For the full custom-asset path — modeling, UV, PBR maps, FBX export, Studio import, collision, and the
+audit gate — see `references/world/blender-pipeline.md`.

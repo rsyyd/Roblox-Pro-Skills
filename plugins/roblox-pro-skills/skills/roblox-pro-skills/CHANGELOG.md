@@ -2,6 +2,27 @@
 
 All changes to this skill package. Dates are local (UTC+0).
 
+## 1.6.4 — 2026-12-13
+
+Blender asset pipeline, from blockout to a MeshPart that passes a phone playtest.
+
+### Added
+- `references/world/blender-pipeline.md` — the production path that was missing between "make a mesh"
+  and "ship it": source choice, official mesh limits, 1 unit = 1 stud setup, FBX unit scale and axes,
+  topology, UV/texel budgets, the five PBR maps, rigging limits, Studio import fields, collision
+  fidelity, scene budgets, a failure table, and an evidence-based verification gate.
+- `tools/audit_blender_asset.py` — runs inside Blender and fails on over 20,000 triangles,
+  non-manifold or boundary edges, loose geometry, multiple UV sets, UVs outside 0:1, unapplied scale,
+  more than four influences per vertex, and multiple material slots.
+- `SKILL.md` route, `workflows/build-map.md` hand-off, and `references/INDEX.md` / `SKILL_CATALOG.md`
+  entries for the new reference.
+- Eval 9 (`blender-asset-pipeline`) covering a natural "can you make me a low-poly asset" request.
+  Blind result: 9/9 with the new reference, 3/9 with 1.6.3; the old answer recommended `All Local`,
+  used `-Z Forward`, and asserted a 10,000-triangle ceiling. Detail in `evals/REPORT.md`.
+
+### Changed
+- Package counts: 233 markdown files, 145 in the reference library. Marketplace descriptions follow.
+
 ## 1.6.3 — 2026-12-13
 
 Fix claude.ai marketplace sync: the plugin now lives in a subdirectory.

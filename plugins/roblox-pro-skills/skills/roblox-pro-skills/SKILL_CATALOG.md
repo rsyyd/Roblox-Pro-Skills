@@ -284,6 +284,7 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 |---|---|---|
 | `references/world/current-api.md` | current-api | World building with code — World-building rules: terrain, lighting, art direction, scale. |
 | `references/world/art-and-audio-pipeline.md` | authored | Asset sources, batch import, fit across many models, audio. |
+| `references/world/blender-pipeline.md` | authored | Blender modeling, UV, PBR, FBX export, Studio import, collision, and the asset audit gate. |
 
 ## standards
 

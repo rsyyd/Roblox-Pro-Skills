@@ -31,7 +31,8 @@ Task-focused entry points. Load a topic file, not the whole folder.
   Start at `reference-games/README.md`.
 - Tooling: `tooling/` (Rojo/Wally, lint/format, git/CI, templates)
 - World, physics, NPC, audio, chat, telemetry, Open Cloud, teleport: respective folders. Asset sourcing
-  and import process: `world/art-and-audio-pipeline.md`
+  and import process: `world/art-and-audio-pipeline.md`. Custom 3D from Blender — modeling, UV, PBR,
+  FBX export, Studio import, collision, and the audit gate: `world/blender-pipeline.md`
 
 ## Runnable examples
 

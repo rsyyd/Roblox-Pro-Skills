@@ -3,13 +3,13 @@ name: roblox-pro-skills
 description: Build, review, audit and ship production Roblox games with verification gates - Luau engineering, architecture, client-server security, DataStores, UI/UX, world building, performance, monetization, testing, and Studio tooling (official MCP, the local bridge, Rustudio gateway). Use this skill whenever the user writes, reviews, debugs or ships Roblox or Luau code, touches a Roblox Studio place, mentions RemoteEvents, DataStores, GamePasses, server authority, exploiters, frame drops, obbies, tycoons, simulators or any Roblox genre, asks to design a Roblox game or economy, wants a map or UI built or audited, or needs a release, security, performance or monetization checklist for a Roblox experience - even if they do not say the word 'skill'.
 license: Apache-2.0 (Copyright 2026 rsyyd; see LICENSE)
 metadata:
-  version: "1.6.3"
+  version: "1.6.4"
   origins: "three internal bodies of work, tracked by the origin: header"
 ---
 
 # Roblox Pro Skills
 
-Roblox work, done to a standard you can check. About 232 markdown files, 144 of them in the reference
+Roblox work, done to a standard you can check. About 233 markdown files, 145 of them in the reference
 library, three rigs that are meant to be followed, layered loading so a small task stays small, a
 tested starter project, and a validator that fails the build when the package stops making sense.
 
@@ -101,6 +101,7 @@ Read this file first, then follow only the routes needed. Don't load the entire 
 | pick a genre blueprint | `templates/README.md` (6 genre sets + 4 original blueprints) |
 | match how a genre looks, reads, and sells itself | `references/reference-games/README.md` (palette, HUD, icons, thumbnail gap) |
 | build a map from a spec | `examples/scene-specs/` + `references/studio/scene-spec.md` |
+| model, texture, or export a custom 3D asset | `references/world/blender-pipeline.md` |
 
 Unsure what exists: `references/INDEX.md` (library map) and `SKILL_CATALOG.md` (every file, purpose,
 provenance). Folder indexes: `standards/README.md`, `templates/README.md`, `workflows/README.md`,
