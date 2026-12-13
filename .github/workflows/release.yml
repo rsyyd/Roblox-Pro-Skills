@@ -1,0 +1,55 @@
+name: release
+
+# Publishing used to be a manual step, so the Releases page drifted six versions behind
+# `plugin.json` and users had no download to install. A tag now publishes by itself.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tag matches plugin.json
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('plugins/roblox-pro-skills/.claude-plugin/plugin.json'))['version'])")
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME does not match plugin.json v$v" >&2
+            exit 1
+          fi
+
+      - name: Validate
+        run: |
+          python3 tests/check_marketplace.py
+          python3 plugins/roblox-pro-skills/skills/roblox-pro-skills/tools/validate.py
+          python3 plugins/roblox-pro-skills/skills/roblox-pro-skills/tests/check_package.py
+
+      - name: Build
+        working-directory: plugins/roblox-pro-skills/skills/roblox-pro-skills
+        run: python3 tools/package.py --out ../../../../dist
+
+      - name: Release notes from CHANGELOG
+        run: |
+          python3 - "$GITHUB_REF_NAME" > notes.md <<'PY'
+          import re, sys, pathlib
+          tag = sys.argv[1].lstrip("v")
+          text = pathlib.Path("plugins/roblox-pro-skills/skills/roblox-pro-skills/CHANGELOG.md").read_text()
+          m = re.search(rf"^## {re.escape(tag)}\b.*?(?=^## |\Z)", text, re.S | re.M)
+          print(m.group(0).strip() if m else f"Release {tag}.")
+          PY
+          cat notes.md
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md

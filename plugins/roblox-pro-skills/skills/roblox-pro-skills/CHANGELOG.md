@@ -50,6 +50,7 @@ drifted from the current engine API.
 - `tests/check_routing.py`: 40 routes, 102 targets, 0 failures.
 - Eval 11 (`egg-hatch-and-pet-vfx`) added; result recorded in `evals/REPORT.md`.
 
+## 1.6.5 — 2026-12-13
 
 End-to-end import test in Rustudio with Blender 4.3.2; correct the pivot guidance.
 
