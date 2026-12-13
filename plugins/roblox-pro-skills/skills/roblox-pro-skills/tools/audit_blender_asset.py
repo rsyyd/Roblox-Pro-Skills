@@ -14,6 +14,7 @@ Checks per mesh object:
   - object scale applied (1, 1, 1)
   - at most 4 vertex-group influences per vertex
   - at most one material slot (warning: Roblox gives each mesh one material)
+  - base at Z=0 (warning: Roblox re-centres the pivot, so seating uses Size.Y / 2)
 
 Exit code 1 when a check fails, so a build script can gate on it.
 """
@@ -61,6 +62,7 @@ def mesh_stats(obj: bpy.types.Object) -> dict:
         if influences > 4:
             over_four += 1
 
+    base_z = min((obj.matrix_world @ v.co).z for v in me.vertices)
     return {
         "name": obj.name,
         "triangles": tris,
@@ -72,6 +74,7 @@ def mesh_stats(obj: bpy.types.Object) -> dict:
         "scale": tuple(round(float(v), 6) for v in obj.scale),
         "material_slots": len(obj.material_slots),
         "vertices_over_4_influences": over_four,
+        "base_z": round(float(base_z), 6),
     }
 
 
@@ -111,6 +114,9 @@ def main() -> int:
         if s["material_slots"] > 1:
             warnings.append(f"{s['name']}: {s['material_slots']} material slots; "
                             f"Roblox gives one material per mesh, so split or atlas")
+        if abs(s["base_z"]) > 1e-3:
+            warnings.append(f"{s['name']}: base at Z={s['base_z']}, not 0; Roblox re-centres the "
+                            f"pivot, so seat with CFrame.Y = Size.Y / 2 after import")
 
     if args.json:
         import json
@@ -120,7 +126,7 @@ def main() -> int:
             print(f"{s['name']}: tris={s['triangles']} non_manifold={s['non_manifold_edges']} "
                   f"uv_layers={s['uv_layers']} uv_outside={s['uv_outside']} "
                   f"scale={s['scale']} influences>4={s['vertices_over_4_influences']} "
-                  f"materials={s['material_slots']}")
+                  f"materials={s['material_slots']} base_z={s['base_z']}")
         for w in warnings:
             print(f"WARN {w}")
         for f in failures:

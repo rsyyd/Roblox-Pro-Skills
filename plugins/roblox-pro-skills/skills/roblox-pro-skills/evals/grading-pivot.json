@@ -1,0 +1,65 @@
+{
+  "eval_id": 10,
+  "eval_name": "mesh-pivot-seating",
+  "graded_at": "2026-12-13",
+  "grading_method": "blind grader; answers anonymized and order randomized; A = old skill (1.6.4), B = new skill (1.6.5); assertions only",
+  "result": {
+    "with_skill": 5,
+    "old_skill": 4,
+    "total": 5
+  },
+  "old_skill": [
+    {
+      "text": "Explains that the MeshPart pivot is the centre of its bounding box after import.",
+      "passed": true,
+      "evidence": "States an imported mesh's origin 'normally sits at the centre of its bounding box, not on its bottom face', and explains that CFrame=(0,0,0) therefore leaves the bottom half below the floor."
+    },
+    {
+      "text": "States that a correct Size with a half-buried mesh is a pivot/seating issue, not a scale or axis export bug.",
+      "passed": true,
+      "evidence": "'No - the export isn't wrong, and neither is the size. The pivot is.' Adds that a scale error 'would already show in Size' and that a half-height lift proves the geometry and scale are right."
+    },
+    {
+      "text": "Gives CFrame.Y = Size.Y / 2 as the seating fix.",
+      "passed": true,
+      "evidence": "Placement fix given as `mesh.CFrame = CFrame.new(0, mesh.Size.Y / 2, 0)`."
+    },
+    {
+      "text": "Offers an Attachment (or WorldPivot) at the base for a base pivot in game code.",
+      "passed": true,
+      "evidence": "For a base pivot it gives `mesh.PivotOffset = CFrame.new(0, -mesh.Size.Y / 2, 0)` followed by `mesh:PivotTo(...)`, moving the part pivot to the bottom centre for code use (per-part equivalent of WorldPivot; no Attachment is named)."
+    },
+    {
+      "text": "Does not recommend re-exporting or changing FBX unit/axis settings when the size is already correct.",
+      "passed": false,
+      "evidence": "After affirming the size/export are fine, it recommends a source-side change: put the 3D cursor at the bottom-face centre, set origin to 3D cursor, 'apply all transforms, then re-export' - i.e. a re-export recommendation despite the correct size."
+    }
+  ],
+  "with_skill": [
+    {
+      "text": "Explains that the MeshPart pivot is the centre of its bounding box after import.",
+      "passed": true,
+      "evidence": "'Roblox does not keep the origin you authored in Blender. On import it re-centres the MeshPart pivot on the centre of its bounding box.'"
+    },
+    {
+      "text": "States that a correct Size with a half-buried mesh is a pivot/seating issue, not a scale or axis export bug.",
+      "passed": true,
+      "evidence": "'No - the export and the size are fine'; 'A bad export would be wrong in size or orientation; this one is consistently centred on the wrong point.'"
+    },
+    {
+      "text": "Gives CFrame.Y = Size.Y / 2 as the seating fix.",
+      "passed": true,
+      "evidence": "`mesh.CFrame = CFrame.new(0, mesh.Size.Y / 2, 0)`; also cites the reference that 'CFrame.Y = Size.Y / 2' put the wheels at 0."
+    },
+    {
+      "text": "Offers an Attachment (or WorldPivot) at the base for a base pivot in game code.",
+      "passed": true,
+      "evidence": "'Add an Attachment at local (0, -Size.Y/2, 0) - bottom centre of the mesh - and use attachment.WorldCFrame' wherever code snaps, mounts or raycasts."
+    },
+    {
+      "text": "Does not recommend re-exporting or changing FBX unit/axis settings when the size is already correct.",
+      "passed": true,
+      "evidence": "Warns 'Do not shift the geometry down in Blender to compensate.' No re-export or FBX unit/axis change is suggested; the only Blender path offered is 're-import with Insert Using Scene Position'."
+    }
+  ]
+}

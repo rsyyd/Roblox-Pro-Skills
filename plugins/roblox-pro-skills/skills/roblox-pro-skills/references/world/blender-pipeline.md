@@ -71,9 +71,11 @@ Fix them once, in the scene, before modeling.
 2. Treat **1 Blender unit = 1 stud**. A 4-stud-wide crate is 4 units wide.
 3. **Apply object transforms** before export: `Ctrl+A` > **All Transforms**. Object scale must read
    `1, 1, 1`. Non-uniform scale on a skinned mesh is a classic rig explosion.
-4. Put the **pivot at the base centre**: place the 3D cursor at the centre of the bottom face, then
-   `Object > Set Origin > Origin to 3D Cursor`. A base pivot lets you place the asset on the floor
-   without guessing an offset.
+4. **Build with the base at Z=0.** Put the 3D cursor at the centre of the bottom face, set the origin
+   there, then move the object to the world origin. This origin is for authoring and measurement;
+   **Roblox uses the MeshPart's bounding-box centre as its pivot**, so a "base origin" does not
+   survive as the pivot. In Studio, seat the part with `CFrame.Y = Size.Y / 2`. If a game system
+   needs a base pivot, add an Attachment at the base and use its world CFrame.
 5. Keep the asset at world origin, facing **-Y** in Blender if you use the standard export below.
    Verify the facing with a one-sided test texture, not by memory.
 
@@ -114,6 +116,18 @@ setting is wrong; if it is 0.01×, someone applied the scene-unit method twice.
 glTF also imports into Studio and avoids the FBX unit-scale trap for static meshes. FBX remains the
 safer choice for rigged, skinned, or animated assets because it carries the rig and influences in one
 file.
+
+### Pivot and seating
+
+The importer keeps the size but **puts the MeshPart pivot at the centre of its bounding box**. A
+model authored with its base at Z=0 therefore arrives half-buried if you set `CFrame.Y = 0`. Seat it
+with `CFrame.Y = Size.Y / 2`, or use the Importer's **Insert Using Scene Position** so placement comes
+from Blender. For a base pivot in game code, add an Attachment at the base; do not rely on the DCC
+origin.
+
+Evidence from a 9.2 × 9.4 × 20.4-stud test truck: after import, `CFrame = (0, 0, 0)` left the lower
+half below the baseplate; `CFrame.Y = Size.Y / 2` seated it correctly, with the top at 9.4 and the
+wheels at 0.
 
 ## 4. Model
 
@@ -235,7 +249,7 @@ assume the generic 20,000-triangle budget applies.
 Before clicking Export:
 
 - [ ] Object transforms applied; scale reads 1,1,1
-- [ ] Origin at the base centre
+- [ ] Base at Z=0; object at world origin for measuring
 - [ ] One material per mesh, one UV set
 - [ ] Triangles at or under the target and under 20,000
 - [ ] No non-manifold edges, loose vertices, or interior faces
@@ -259,7 +273,9 @@ check the size against a known 4-stud block. An export that has not been re-impo
 4. **Rename** the imported object and put it in a stable place: `ReplicatedStorage.Assets` for shared
    assets, or a Studio-only folder for map dressing. Keep assets **out of every Rojo-managed path**,
    or the next sync deletes them.
-5. Set the MeshPart properties:
+5. **Seat it.** The pivot is the bounding-box centre, so set `CFrame.Y = Size.Y / 2` (or import with
+   scene position). Check that the base rests on the floor instead of half-buried.
+6. Set the MeshPart properties:
 
 | Property | Guidance |
 |---|---|
@@ -324,6 +340,7 @@ Profile with the streaming radius and device class you actually ship.
 |---|---|---|
 | Model is 100× too large or too small | FBX unit scale mixed with scene unit scale | Use **FBX Unit Scale** only; apply transforms; measure a 4-stud block |
 | Model lies on its side or faces backwards | Axis mismatch | Export Forward Z / Up Y; import Front / Top; verify facing |
+| Imported mesh floats or sinks by half its height | Pivot is the bounding-box centre, not the Blender base origin | Seat with `CFrame.Y = Size.Y / 2`; add an Attachment for a base pivot |
 | Mesh is black, invisible, or inside-out | Flipped normals, missing material, or zero alpha | Recalculate normals outside; assign a material; check alpha |
 | Textures are missing after import | Paths not copied, textures not embedded, images not packed | Path Mode Copy, Embed Textures, keep PNGs beside the FBX |
 | Texture is stretched or blurry | UV scale wrong, texel density too low, non-power-of-two | Checker map, re-unwrap, match map size to object size |
@@ -341,6 +358,8 @@ A successful import is **Static-check passed**, not **Visual-checked**. Report e
 
 - [ ] **Size proof:** a 4×1×4-stud block and an R15 dummy; the asset's `Size` property matches the
   design. Evidence: the numbers, not a screenshot alone.
+- [ ] **Seating:** the base rests on the floor. With a centred pivot, `CFrame.Y = Size.Y / 2`; no
+  half-buried or floating mesh. Evidence: the before/after Y values.
 - [ ] **Mesh audit:** `blender --background <asset>.blend --python tools/audit_blender_asset.py`
   reports 0 failures: triangles, non-manifold edges, UV sets, UV range, scale, influences.
 - [ ] **Texture check:** all five maps present, same size, correct color space, no missing images.
@@ -369,6 +388,8 @@ pass), `Tested` (collision and behaviour observed), `Visual-checked` (captures i
   triangle audit first.
 - **Do not claim visual quality from a successful import.** Import success proves the file parsed,
   not that the asset looks right in the game.
+- **After import, check the pivot and seating.** A correct `Size` with a half-buried base is a pivot
+  bug, not a scale bug. Seat with `CFrame.Y = Size.Y / 2` and record the before/after Y.
 - **Keep source assets outside Rojo sync paths.** Put them in `art/<asset>/` with the `.blend`,
   textures, and exports; only the imported MeshPart lives in Studio.
 - **Record the Blender version and export settings** in the asset note. A file that imports today can
@@ -385,6 +406,13 @@ pass), `Tested` (collision and behaviour observed), `Visual-checked` (captures i
 
 Checked 2026-12-13. Re-check the limits when a release adds a new importer or changes a texture
 budget; the audit script is the fast way to catch a regression.
+
+The export and import settings in this file were executed end-to-end on 2026-12-13: Blender 4.3.2,
+a 364-triangle mesh with one 1024×1024 embedded texture, FBX Unit Scale / Z Forward / Y Up, uploaded,
+and loaded as a MeshPart at 9.2 × 9.4 × 20.4 studs. The size and texture survived; the pivot did not
+— that is why section 3 tells you to seat with `CFrame.Y = Size.Y / 2`. A marked capture in the test
+zone showed the wheels at the base and the awning/sign above the roofline, so orientation is checked;
+colour under the desktop renderer is not.
 
 ## Related
 

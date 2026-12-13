@@ -31,7 +31,7 @@ this folder is its single skill (`plugins/roblox-pro-skills/skills/roblox-pro-sk
   purchase, and Lune tests. `bash tools/check_all.sh` must print `ALL CHECKS PASSED` before a slice
   counts as built.
 - **A Blender asset pipeline** (`references/world/blender-pipeline.md`): official mesh limits, 1 unit
-  = 1 stud setup, FBX export and Studio import fields, PBR maps, collision fidelity, and
+  = 1 stud setup, FBX export and Studio import fields, pivot/seating, PBR maps, collision fidelity, and
   `tools/audit_blender_asset.py` to fail the build before a bad mesh reaches a phone.
 - **The owner-facing loop**: an intake interview (`references/design/intake-interview.md`), a one-screen
   brief to approve (`templates/game-project/GAME_BRIEF.md`), a LOCKED list against unrequested

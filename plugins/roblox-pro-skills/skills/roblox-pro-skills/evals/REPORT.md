@@ -4,8 +4,9 @@ Run 2026-12-11 with the skill-creator process. The original benchmark ran 8 beha
 with-skill and baseline; transcripts saved; grading in `evals/grading.json`; visual reviewer in
 `evals/review.html` (generated with skill-creator's `eval-viewer/generate_review.py`).
 
-Eval 9 (Blender asset pipeline) was added in 1.6.4 and is reported separately below. It was not part
-of the original 8-eval blind benchmark, so the 38/38 result is left intact.
+Eval 9 (Blender asset pipeline) was added in 1.6.4 and eval 10 (mesh pivot seating) in 1.6.5. Both
+are reported separately below. They were not part of the original 8-eval blind benchmark, so the
+38/38 result is left intact.
 
 ## Result
 
@@ -100,3 +101,52 @@ The audit was executed in Blender 4.3.2, not only compiled:
 The four failures named the expected causes: 4 non-manifold edges, 2 UV layers, scale not applied, and
 4 vertices with more than four influences. That is the evidence that the gate fails loudly rather than
 printing a reassuring summary.
+
+## End-to-end import test (1.6.5)
+
+The 1.6.4 work proved the rules and the audit, but not that the whole path worked in Studio. On
+2026-12-13 the path was executed end-to-end in Blender 4.3.2 and a live Rustudio session.
+
+| Stage | Evidence |
+|---|---|
+| Model | 364 triangles, 1 material, 1 UV set, applied scale, 1024×1024 texture packed |
+| Audit | `0 failure(s)`, exit 0: `non_manifold=0`, `uv_outside=0`, `influences>4=0`, `materials=1` |
+| FBX re-import in Blender | 9.2 × 20.4 × 9.4 units, 364 triangles, 1 material, 1 UV set, texture packed |
+| Upload + load as MeshPart | **9.2 × 9.4 × 20.4 studs**, upright, front at -Z, `MeshId` and `TextureID` present |
+| Seating | `CFrame = (0,0,0)` sank the lower half; `CFrame.Y = Size.Y / 2` seated it, top at 9.4 |
+| Play test | Anchored at Y=4.7; character walked from spawn and stopped at z=14.37 against a front at z=15 |
+| Collision | Hull raycasts hit the roof at 8.4 and the side at x=3.6; the character could not walk through |
+| Visual orientation | Matched Rustudio capture with roof/front markers: wheels at the base, awning and sign above the roofline |
+
+### What the test changed
+
+The export settings, size, orientation, texture, and collision all survived. The **pivot did not**:
+Roblox centred it on the bounding box, so the old "pivot at the base centre" advice was wrong. The
+reference now says to author with the base at Z=0, seat with `CFrame.Y = Size.Y / 2`, and add an
+Attachment for a base pivot. That correction is the reason for 1.6.5.
+
+### Still unverified
+
+- A real Studio 3D Importer run on a desktop install. The test used Rustudio's FBX upload path and
+  `InsertService:LoadAsset`, which exercises Roblox's asset conversion but not the desktop Importer UI.
+- Colour fidelity, shadows, and material response under a real game's lighting and on the desktop
+  renderer. The Rustudio capture on a baseplate confirms orientation and seating, not final art quality.
+- A skinned or animated mesh. The test asset is rigid.
+
+## Eval 10 — mesh pivot seating (1.6.5)
+
+Added with the pivot correction. Prompt: a mesh is the right size but sinks halfway into the floor at
+`CFrame = (0,0,0)`; raising it by half its height fixes it; is the export wrong? Graded blind against
+1.6.4: answers anonymized, order randomized, one independent grader, five assertions.
+
+| | with-skill (1.6.5) | old skill (1.6.4) |
+|---|---|---|
+| Assertions passed | **5 / 5** | 4 / 5 |
+
+Both answers identified a centred pivot and gave `CFrame.Y = Size.Y / 2`. The old reference still led
+the answer to recommend the obsolete source-side fix: set the Blender origin to the bottom face,
+apply transforms, and re-export. That re-export cannot move the Roblox pivot, so the user would spend
+another round trip for nothing. The new answer says the export and size are fine, warns against
+shifting the geometry, and gives an Attachment at the base for code that needs a base pivot.
+
+Raw grading with evidence: `evals/grading-pivot.json`.

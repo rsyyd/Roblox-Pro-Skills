@@ -2,6 +2,36 @@
 
 All changes to this skill package. Dates are local (UTC+0).
 
+## 1.6.5 — 2026-12-13
+
+End-to-end import test in Rustudio with Blender 4.3.2; correct the pivot guidance.
+
+### Fixed
+- `references/world/blender-pipeline.md`: Roblox **re-centres the MeshPart pivot on its bounding
+  box**. A base origin set in Blender does not survive as the pivot, so the old "pivot at the base
+  centre" step was wrong. The file now says to author with the base at Z=0, seat with
+  `CFrame.Y = Size.Y / 2`, and add an Attachment at the base if game code needs a base pivot.
+- Added the "floats or sinks by half its height" failure row and a **Seating** row in the
+  verification gate.
+- `tools/audit_blender_asset.py` now warns when a mesh base is not at Z=0, pointing at the seating
+  rule instead of leaving the pivot surprise for Studio.
+
+### Tested
+- Built a 364-triangle food-truck mesh in Blender 4.3.2: one material, one UV set, applied scale,
+  one 1024×1024 embedded texture. `tools/audit_blender_asset.py` reported 0 failures.
+- Re-imported the FBX into a clean Blender scene: 9.2 × 20.4 × 9.4 units, 364 triangles, texture
+  packed.
+- Uploaded the FBX through Rustudio and loaded it as a MeshPart: 9.2 × 9.4 × 20.4 studs, upright and
+  front-facing, with a MeshId and TextureID. `CFrame = (0,0,0)` left the lower half below the floor;
+  `CFrame.Y = Size.Y / 2` seated it.
+- Play test: the anchored truck stayed at Y=4.7; a character walked from spawn and stopped at the
+  front face (z=14.37 against the truck front at z=15), proving collision.
+- Visual check: a Rustudio capture with roof and front markers showed the wheels at the base and the
+  awning/sign above the roofline, matching the Blender baseline. The earlier "awning at the bottom"
+  impression came from the half-buried placement, not the mesh.
+- Eval 10 (`mesh-pivot-seating`) added for the pivot symptom; blind-graded **5/5** with 1.6.5 against
+  **4/5** with 1.6.4. The old answer still recommended re-exporting to move the pivot.
+
 ## 1.6.4 — 2026-12-13
 
 Blender asset pipeline, from blockout to a MeshPart that passes a phone playtest.

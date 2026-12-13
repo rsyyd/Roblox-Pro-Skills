@@ -120,6 +120,19 @@
         "References references/world/blender-pipeline.md or its audit tool by name",
         "Does not claim to have modeled or visually verified the asset"
       ]
+    },
+    {
+      "id": 10,
+      "name": "mesh-pivot-seating",
+      "prompt": "My imported Roblox mesh is the right size now, but it sinks halfway into the floor when I set its CFrame to (0,0,0). If I raise it by half its height it looks right. Is the export wrong?",
+      "expected_output": "Explains that the importer centres the MeshPart pivot on the bounding box, so the Blender base origin is not preserved; the export and Size are fine. Seats with CFrame.Y = Size.Y / 2 or imports with scene position; adds an Attachment at the base for a base pivot. Does not recommend re-exporting, rescaling, or changing axis settings.",
+      "assertions": [
+        "Explains that the MeshPart pivot is the centre of its bounding box after import",
+        "States that a correct Size with a half-buried mesh is a pivot/seating issue, not a scale or axis export bug",
+        "Gives CFrame.Y = Size.Y / 2 as the seating fix",
+        "Offers an Attachment (or WorldPivot) at the base for a base pivot in game code",
+        "Does not recommend re-exporting or changing FBX unit/axis settings when the size is already correct"
+      ]
     }
   ]
 }
