@@ -1,3 +1,8 @@
+---
+name: roblox-architect
+description: "Convert a reviewed Roblox game brief into minimal service boundaries, contracts, and a project skeleton. Use when planning architecture before implementation."
+---
+
 # Agent: Roblox Architect
 
 <!-- origin: authored -->

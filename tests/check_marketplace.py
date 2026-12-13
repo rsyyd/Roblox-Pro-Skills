@@ -92,11 +92,16 @@ def test_marketplace() -> None:
         if not isinstance(source, str) or not source:
             continue
         check(".." not in source, f"plugins[{i}] source has no '..': {source}")
-        check(source == "." or source.startswith("./"),
-              f"plugins[{i}] source is '.' or starts with './': {source}")
+        check(source.startswith("./"),
+              f"plugins[{i}] source starts with './': {source}")
+        check(source not in {".", "./"},
+              f"plugins[{i}] source is a subdirectory, not the marketplace root "
+              f"(claude.ai skips root-level plugins): {source}")
         plugin_root = (ROOT / source).resolve()
         check(plugin_root.is_dir() and plugin_root.is_relative_to(ROOT),
               f"plugins[{i}] source resolves inside the repo: {source}")
+        check(not (plugin_root / "bin").is_dir(),
+              f"plugins[{i}] has no top-level bin/ (claude.ai refuses such plugins)")
         manifest = load_json(plugin_root / ".claude-plugin/plugin.json")
         check(manifest.get("name") == plugin_name,
               f"plugins[{i}] plugin.json name matches the entry: "
@@ -120,12 +125,36 @@ def test_marketplace() -> None:
             check(0 < len(desc) <= 1024,
                   f"{skill_md.relative_to(ROOT)} description is 1..1024 chars")
 
+        agents_dir = plugin_root / "agents"
+        if agents_dir.is_dir():
+            for agent_md in sorted(agents_dir.glob("*.md")):
+                if agent_md.name == "README.md":
+                    continue
+                fm = parse_frontmatter(agent_md.read_text(encoding="utf-8"))
+                check(fm is not None,
+                      f"{agent_md.relative_to(ROOT)} frontmatter parses")
+                if fm is None:
+                    continue
+                check(fm.get("name") == agent_md.stem,
+                      f"{agent_md.relative_to(ROOT)} name matches filename "
+                      f"({fm.get('name')!r} vs {agent_md.stem!r})")
+                check(bool(fm.get("description")),
+                      f"{agent_md.relative_to(ROOT)} has a description")
+
+        plugin_readme = plugin_root / "README.md"
+        check(plugin_readme.is_file(),
+              f"plugins[{i}] README.md exists in the plugin folder")
+        if plugin_readme.is_file():
+            text = re.sub(r"```.*?```", "", plugin_readme.read_text(encoding="utf-8"), flags=re.S)
+            words = len(re.findall(r"\w+", text))
+            check(words >= 40, f"plugins[{i}] README has at least 40 words ({words})")
+
     readme = ROOT / "README.md"
-    check(readme.is_file(), "plugin README.md exists")
+    check(readme.is_file(), "marketplace README.md exists")
     if readme.is_file():
         words = len(re.findall(r"\w+", re.sub(r"```.*?```", "", readme.read_text(encoding="utf-8"),
                                                flags=re.S)))
-        check(words >= 40, f"plugin README has at least 40 words ({words})")
+        check(words >= 40, f"marketplace README has at least 40 words ({words})")
 
 
 def main() -> int:

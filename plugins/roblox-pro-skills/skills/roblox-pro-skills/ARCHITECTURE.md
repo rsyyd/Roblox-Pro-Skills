@@ -1,9 +1,10 @@
 # Architecture
 
-The skill lives at `skills/roblox-pro-skills/` in the marketplace repository. The repository root adds
-`.claude-plugin/marketplace.json` (one plugin entry with `source: "."`) and `.claude-plugin/plugin.json`
-(plugin metadata). The paths below are relative to the skill folder, which is also the standalone
-`.skill` package root.
+The skill lives at `plugins/roblox-pro-skills/skills/roblox-pro-skills/` in the marketplace repository.
+The repository root holds `.claude-plugin/marketplace.json`, whose one plugin entry uses
+`source: "./plugins/roblox-pro-skills"`. The plugin folder holds `.claude-plugin/plugin.json` and the
+skill. The plugin sits in a subdirectory because claude.ai skips a plugin whose source is the marketplace
+root. Paths below are relative to the skill folder, which is also the standalone `.skill` package root.
 
 ## The model
 

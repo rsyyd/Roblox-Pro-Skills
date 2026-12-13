@@ -1,3 +1,8 @@
+---
+name: skill-router
+description: "Map a Roblox request to the smallest set of skill files that answers it. Use when deciding which references, workflows, or rigs to load."
+---
+
 # Agent: Skill Router
 
 <!-- origin: authored -->

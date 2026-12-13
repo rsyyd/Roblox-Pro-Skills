@@ -6,7 +6,7 @@ matches your host.
 | Artifact | Use |
 |---|---|
 | Claude plugin marketplace (this repo) | Claude Code and claude.ai: install once, receive updates from the repo |
-| `skills/roblox-pro-skills/` folder | OpenCode, Codex, Cursor, and any Agent Skills client that reads a skills directory |
+| `plugins/roblox-pro-skills/skills/roblox-pro-skills/` folder | OpenCode, Codex, Cursor, and any Agent Skills client that reads a skills directory |
 | `dist/roblox-pro-skills.zip` | Full source archive (also attached to GitHub Releases) |
 | `dist/roblox-pro-skills.skill` | Single-file skill package (zip-based, root folder `roblox-pro-skills/`) |
 | `dist/roblox-pro-skills-single.md` | Flattened single Markdown document (lossy: all references inlined as appendices) |
@@ -25,15 +25,20 @@ The `.skill` file is a ZIP archive by construction, following
 /plugin install roblox-pro-skills@roblox-pro-skills
 ```
 
-The plugin root is the repository root. `marketplace.json` and `plugin.json` live in `.claude-plugin/`,
-and the skill is at `skills/roblox-pro-skills/`. After installing, the skill loads when a task matches
-its description; the plugin command is `/roblox-pro-skills:roblox-pro-skills`.
+The marketplace manifest is at `.claude-plugin/marketplace.json` in the repository root. It points at the
+plugin in `plugins/roblox-pro-skills/`, which has its own `.claude-plugin/plugin.json` and the skill at
+`skills/roblox-pro-skills/`. The plugin is in a subdirectory because claude.ai skips a plugin whose
+`source` is the marketplace root (`"."`). After installing, the skill loads when a task matches its
+description; the plugin command is `/roblox-pro-skills:roblox-pro-skills`.
 
 ### claude.ai
 
 1. Open [claude.ai/plugins](https://claude.ai/plugins) and choose **Add marketplace**.
 2. Paste `https://github.com/rsyyd/Roblox-Pro-Skills` and confirm **Synchronize**.
 3. Open the marketplace and install **Roblox Pro Skills**.
+
+If an earlier sync failed, remove that marketplace under **Add > Manage marketplaces** first, then add
+the URL again. claude.ai caches the failed entry, so re-adding is what picks up the fixed layout.
 
 ## Agent Skills folder
 
@@ -44,7 +49,8 @@ folder is the simplest and most reliable route. Run these commands from a clone 
 
 ```bash
 mkdir -p ~/.config/opencode/skills
-cp -r Roblox-Pro-Skills/skills/roblox-pro-skills ~/.config/opencode/skills/roblox-pro-skills
+cp -r Roblox-Pro-Skills/plugins/roblox-pro-skills/skills/roblox-pro-skills \
+  ~/.config/opencode/skills/roblox-pro-skills
 ```
 
 Or project-scoped: `.opencode/skills/roblox-pro-skills/`. Restart the session. OpenCode discovers
@@ -54,7 +60,8 @@ Or project-scoped: `.opencode/skills/roblox-pro-skills/`. Restart the session. O
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r Roblox-Pro-Skills/skills/roblox-pro-skills ~/.claude/skills/roblox-pro-skills
+cp -r Roblox-Pro-Skills/plugins/roblox-pro-skills/skills/roblox-pro-skills \
+  ~/.claude/skills/roblox-pro-skills
 ```
 
 Or `.claude/skills/` in the project for team scope. Confirm with `/skills` (or the skill listing) that
@@ -64,7 +71,8 @@ Or `.claude/skills/` in the project for team scope. Confirm with `/skills` (or t
 
 ```bash
 mkdir -p ~/.agents/skills
-cp -r Roblox-Pro-Skills/skills/roblox-pro-skills ~/.agents/skills/roblox-pro-skills
+cp -r Roblox-Pro-Skills/plugins/roblox-pro-skills/skills/roblox-pro-skills \
+  ~/.agents/skills/roblox-pro-skills
 ```
 
 Project scope: `.agents/skills/roblox-pro-skills/`. Codex and the broader Agent Skills ecosystem read
@@ -74,7 +82,8 @@ Project scope: `.agents/skills/roblox-pro-skills/`. Codex and the broader Agent 
 
 ```bash
 mkdir -p .cursor/skills
-cp -r Roblox-Pro-Skills/skills/roblox-pro-skills .cursor/skills/roblox-pro-skills
+cp -r Roblox-Pro-Skills/plugins/roblox-pro-skills/skills/roblox-pro-skills \
+  .cursor/skills/roblox-pro-skills
 ```
 
 Cursor also reads `.agents/skills/` in recent builds; either location works. Reload the window after
@@ -97,15 +106,16 @@ inspection/playtest/captures are unavailable. Record that in your reports as `Un
 
 ## Verify
 
-Run these from the skill folder (`skills/roblox-pro-skills/` in the repository):
+Run these from the skill folder
+(`plugins/roblox-pro-skills/skills/roblox-pro-skills/` in the repository):
 
 ```bash
 python3 tools/validate.py          # expect: 0 errors, 0 warnings
 python3 tests/check_package.py     # expect: PASS
 python3 tests/check_routing.py     # expect: 0 failures
-python3 tools/package.py --out ../../dist
-unzip -l ../../dist/roblox-pro-skills.skill | head   # expect entries rooted at roblox-pro-skills/
-unzip -t ../../dist/roblox-pro-skills.skill          # expect "No errors detected"
+python3 tools/package.py --out ../../../../dist
+unzip -l ../../../../dist/roblox-pro-skills.skill | head   # expect entries rooted at roblox-pro-skills/
+unzip -t ../../../../dist/roblox-pro-skills.skill          # expect "No errors detected"
 ```
 
 From the repository root, check the Claude marketplace manifests:

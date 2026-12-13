@@ -2,6 +2,26 @@
 
 All changes to this skill package. Dates are local (UTC+0).
 
+## 1.6.3 — 2026-12-13
+
+Fix claude.ai marketplace sync: the plugin now lives in a subdirectory.
+
+### Fixed
+- claude.ai showed **1 plugin gagal validasi** for the root-level plugin (`"source": "."`). claude.ai's
+  personal marketplace sync skips a plugin whose source is the marketplace root; the same plugin in a
+  subdirectory syncs. The plugin now lives at `plugins/roblox-pro-skills/` and the marketplace entry uses
+  `"source": "./plugins/roblox-pro-skills"`.
+- `tests/check_marketplace.py` now fails if the plugin source is the marketplace root, so this layout
+  cannot regress.
+- The nine `agents/*.md` role prompts now carry `name` and `description` frontmatter, so they are
+  self-describing and usable as agent definitions when a host copies them out. They remain skill-internal
+  role prompts, not plugin-level subagents.
+
+### Changed
+- Skill path is `plugins/roblox-pro-skills/skills/roblox-pro-skills/`. Docs, CI, and package output paths
+  follow.
+- `tests/check_package.py` discovers build output up to the repository root.
+
 ## 1.6.2 — 2026-12-13
 
 Claude plugin marketplace packaging.

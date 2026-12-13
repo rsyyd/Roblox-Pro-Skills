@@ -5,9 +5,9 @@ rather than demo. Luau, architecture, security, data safety, UI, world building,
 performance, testing, monetization, and Studio tooling — with gates that ask for evidence instead of
 confidence.
 
-The repository is also a Claude plugin marketplace: the plugin root is the repo root, and this folder is
-the plugin's single skill (`skills/roblox-pro-skills/`). See the root `README.md` for marketplace
-installation.
+The repository is also a Claude plugin marketplace: the plugin root is `plugins/roblox-pro-skills/`, and
+this folder is its single skill (`plugins/roblox-pro-skills/skills/roblox-pro-skills/`). See the root
+`README.md` for marketplace installation.
 
 - **232 markdown files** (144 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
   and a deep library pulled in only when a task needs it.
@@ -98,7 +98,8 @@ On claude.ai, open [claude.ai/plugins](https://claude.ai/plugins), choose **Add 
 
 ```bash
 git clone https://github.com/rsyyd/Roblox-Pro-Skills.git
-cp -r Roblox-Pro-Skills/skills/roblox-pro-skills ~/.config/opencode/skills/roblox-pro-skills
+cp -r Roblox-Pro-Skills/plugins/roblox-pro-skills/skills/roblox-pro-skills \
+  ~/.config/opencode/skills/roblox-pro-skills
 ```
 
 Other hosts: `INSTALL.md`. Or download `roblox-pro-skills.skill` from Releases and unpack it.
@@ -110,7 +111,7 @@ folder, so unzipping it in the right place is enough.
 ## Validation
 
 ```bash
-cd skills/roblox-pro-skills
+cd plugins/roblox-pro-skills/skills/roblox-pro-skills
 python3 tools/validate.py        # structure, links, headers, deprecated calls, fence policy
 python3 tests/check_package.py   # assertions, reachability, no placeholders, archive integrity
 python3 tests/check_routing.py   # every documented route resolves to an existing file

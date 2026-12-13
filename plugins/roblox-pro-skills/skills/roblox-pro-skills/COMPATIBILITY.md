@@ -37,9 +37,10 @@ Requires nothing beyond Python 3.11 + stdlib for `tools/` and `tests/`.
 ## Packaging
 
 - Claude plugin marketplace: `.claude-plugin/marketplace.json` lists one plugin, `roblox-pro-skills`,
-  whose `source` is `"."`. The plugin root carries `.claude-plugin/plugin.json` and the skill at
-  `skills/roblox-pro-skills/`. `tests/check_marketplace.py` asserts the manifests and the skill folder
-  agree.
+  whose `source` is `"./plugins/roblox-pro-skills"`. The plugin root carries
+  `.claude-plugin/plugin.json` and the skill at `skills/roblox-pro-skills/`. The plugin is in a
+  subdirectory because claude.ai skips a root-level plugin (`source: "."`). `tests/check_marketplace.py`
+  asserts the manifests and the skill folder agree.
 - `.skill` = ZIP archive, entries rooted at `roblox-pro-skills/`, produced by `tools/package.py`,
   matching Anthropic's `package_skill.py` format. Verified with `zipfile.testzip()` and entry listing
   in `tests/check_package.py`.

@@ -1,3 +1,8 @@
+---
+name: game-designer
+description: "Turn a Roblox game idea into a buildable, measurable loop. Use when scoping a concept, core loop, progression, or economy; produces design decisions, not code."
+---
+
 # Agent: Game Designer
 
 <!-- origin: authored -->

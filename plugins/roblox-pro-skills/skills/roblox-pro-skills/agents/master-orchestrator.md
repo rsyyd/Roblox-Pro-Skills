@@ -1,3 +1,8 @@
+---
+name: master-orchestrator
+description: "Coordinate Roblox work across design, architecture, implementation, review, and release. Use when a task spans multiple phases or needs routing and verification gates."
+---
+
 # Agent: Master Orchestrator
 
 <!-- origin: authored -->

@@ -18,8 +18,10 @@ fails when the package stops making sense.
 /plugin install roblox-pro-skills@roblox-pro-skills
 ```
 
-The plugin is the repository root, so `marketplace.json` and `plugin.json` both live in
-`.claude-plugin/`, and the skill lives at `skills/roblox-pro-skills/`.
+The marketplace manifest is at `.claude-plugin/marketplace.json`; it points at the plugin in
+`plugins/roblox-pro-skills/`. That plugin carries its own `.claude-plugin/plugin.json` and the skill at
+`skills/roblox-pro-skills/`. The plugin lives in a subdirectory because claude.ai skips a plugin whose
+`source` is the marketplace root (`"."`).
 
 ### claude.ai
 
@@ -27,28 +29,32 @@ The plugin is the repository root, so `marketplace.json` and `plugin.json` both 
 2. Paste `https://github.com/rsyyd/Roblox-Pro-Skills` and confirm **Synchronize**.
 3. Open the marketplace and install **Roblox Pro Skills**.
 
+If an earlier sync failed, remove that marketplace under **Add > Manage marketplaces** first, then add
+the URL again. claude.ai caches the failed entry, so re-adding is what picks up the fixed layout.
+
 ### OpenCode, Codex, Cursor, or a skills directory
 
 ```bash
 git clone https://github.com/rsyyd/Roblox-Pro-Skills.git
-cp -r Roblox-Pro-Skills/skills/roblox-pro-skills ~/.config/opencode/skills/roblox-pro-skills
+cp -r Roblox-Pro-Skills/plugins/roblox-pro-skills/skills/roblox-pro-skills \
+  ~/.config/opencode/skills/roblox-pro-skills
 ```
 
 Use the matching destination for your host: `~/.claude/skills/roblox-pro-skills/`,
 `~/.agents/skills/roblox-pro-skills/`, or `.cursor/skills/roblox-pro-skills/`. The installed folder name
 must equal the frontmatter `name` (`roblox-pro-skills`). Full instructions are in
-[`skills/roblox-pro-skills/INSTALL.md`](skills/roblox-pro-skills/INSTALL.md).
+[`plugins/roblox-pro-skills/skills/roblox-pro-skills/INSTALL.md`](plugins/roblox-pro-skills/skills/roblox-pro-skills/INSTALL.md).
 
 ## What is inside
 
 | Area | Where |
 |---|---|
-| Entry point and hard constraints | [`skills/roblox-pro-skills/SKILL.md`](skills/roblox-pro-skills/SKILL.md) |
-| Reference table of contents | [`skills/roblox-pro-skills/references/INDEX.md`](skills/roblox-pro-skills/references/INDEX.md) |
-| Workflow routes | [`skills/roblox-pro-skills/workflows/README.md`](skills/roblox-pro-skills/workflows/README.md) |
-| Mandatory implementation rigs | [`skills/roblox-pro-skills/references/rigs/`](skills/roblox-pro-skills/references/rigs/) |
-| Genre templates and starter kit | [`skills/roblox-pro-skills/templates/`](skills/roblox-pro-skills/templates/) |
-| Package design and validation reports | [`skills/roblox-pro-skills/docs/`](skills/roblox-pro-skills/docs/) |
+| Entry point and hard constraints | [`plugins/roblox-pro-skills/skills/roblox-pro-skills/SKILL.md`](plugins/roblox-pro-skills/skills/roblox-pro-skills/SKILL.md) |
+| Reference table of contents | [`plugins/roblox-pro-skills/skills/roblox-pro-skills/references/INDEX.md`](plugins/roblox-pro-skills/skills/roblox-pro-skills/references/INDEX.md) |
+| Workflow routes | [`plugins/roblox-pro-skills/skills/roblox-pro-skills/workflows/README.md`](plugins/roblox-pro-skills/skills/roblox-pro-skills/workflows/README.md) |
+| Mandatory implementation rigs | [`plugins/roblox-pro-skills/skills/roblox-pro-skills/references/rigs/`](plugins/roblox-pro-skills/skills/roblox-pro-skills/references/rigs/) |
+| Genre templates and starter kit | [`plugins/roblox-pro-skills/skills/roblox-pro-skills/templates/`](plugins/roblox-pro-skills/skills/roblox-pro-skills/templates/) |
+| Package design and validation reports | [`plugins/roblox-pro-skills/skills/roblox-pro-skills/docs/`](plugins/roblox-pro-skills/skills/roblox-pro-skills/docs/) |
 
 Start with the skill entry point, then follow only the routes a task needs.
 
@@ -57,11 +63,11 @@ Start with the skill entry point, then follow only the routes a task needs.
 ```bash
 python3 tests/check_marketplace.py
 
-cd skills/roblox-pro-skills
+cd plugins/roblox-pro-skills/skills/roblox-pro-skills
 python3 tools/validate.py
 python3 tests/check_package.py
 python3 tests/check_routing.py
-python3 tools/package.py --out ../../dist
+python3 tools/package.py --out ../../../../dist
 ```
 
 The marketplace check asserts that `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, and

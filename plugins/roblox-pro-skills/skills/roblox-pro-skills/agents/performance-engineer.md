@@ -1,3 +1,8 @@
+---
+name: performance-engineer
+description: "Find and fix the frame, memory, and network cost that Roblox players feel. Use when profiling, diagnosing lag, or reducing bandwidth and instance counts."
+---
+
 # Agent: Performance Engineer
 
 <!-- origin: authored -->

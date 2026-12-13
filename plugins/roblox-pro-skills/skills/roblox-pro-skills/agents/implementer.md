@@ -1,3 +1,8 @@
+---
+name: implementer
+description: "Write the smallest correct Luau that satisfies one slice of a reviewed design. Use when implementing gameplay, services, or UI wiring in a Roblox project."
+---
+
 # Agent: Implementer
 
 <!-- origin: authored -->

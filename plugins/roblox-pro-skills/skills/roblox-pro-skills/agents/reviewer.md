@@ -1,3 +1,8 @@
+---
+name: reviewer
+description: "Review Roblox code and behavior changes with severity-ordered findings and evidence. Use for code review, security review, or pre-merge audits."
+---
+
 # Agent: Reviewer
 
 <!-- origin: authored -->

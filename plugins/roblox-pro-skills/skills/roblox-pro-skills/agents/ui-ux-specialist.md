@@ -1,3 +1,8 @@
+---
+name: ui-ux-specialist
+description: "Design and build the Roblox interface layer to the project's visual bar. Use for HUDs, menus, shops, mobile layout, and UI audits."
+---
+
 # Agent: UI/UX Specialist
 
 <!-- origin: authored -->

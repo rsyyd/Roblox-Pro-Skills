@@ -1,3 +1,8 @@
+---
+name: qa-release
+description: "Prove a Roblox build works and gate the release. Use before publishing, after a risky change, or when writing a test and release checklist."
+---
+
 # Agent: QA and Release
 
 <!-- origin: authored -->
