@@ -5,7 +5,7 @@ plugin, `roblox-pro-skills`, and the same content installs as a plain Agent Skil
 Cursor, or Claude Code's skills directory.
 
 The skill covers Luau, architecture, client-server security, DataStores, UI/UX, world building,
-performance, monetization, testing, and Studio tooling. It ships 233 markdown files (145 in the reference
+performance, monetization, testing, and Studio tooling. It ships 234 markdown files (146 in the reference
 library), mandatory implementation rigs, eleven genre dossiers, a tested starter kit, and a validator that
 fails when the package stops making sense.
 

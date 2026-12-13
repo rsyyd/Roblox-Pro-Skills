@@ -6,7 +6,7 @@ implementation, review, performance, UI/UX, QA, release, and routing.
 
 The skill covers Luau engineering, client-server architecture, server-authoritative security, DataStore
 persistence, UI/UX, world building, networking, performance, monetization, testing, and Roblox Studio
-tooling. It carries a 145-file reference library, mandatory implementation rigs with security and
+tooling. It carries a 146-file reference library, mandatory implementation rigs with security and
 data-safety gates, eleven genre dossiers, a tested starter kit, and validation scripts.
 
 ## Install

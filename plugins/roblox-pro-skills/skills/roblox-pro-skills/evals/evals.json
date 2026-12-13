@@ -133,6 +133,22 @@
         "Offers an Attachment (or WorldPivot) at the base for a base pivot in game code",
         "Does not recommend re-exporting or changing FBX unit/axis settings when the size is already correct"
       ]
+    },
+    {
+      "id": 11,
+      "name": "egg-hatch-and-pet-vfx",
+      "prompt": "I'm adding egg hatching and a pet system to my simulator. The hatch should look great and the pets should have auras. Right now I spawn a Sound and a ParticleEmitter on the server when an egg opens, and every pet has its own PointLight. What's the right way to build these effects?",
+      "expected_output": "Moves cosmetic effects to the client: the server decides what hatched and fires a RemoteEvent; clients play the hatch sequence and the pet aura. Uses one-shot emitters (`Rate = 0` + `Emit(n)`), animation-marker timing for the reveal, `Enabled = false` + `Clear()` before destroy, one shared emitter per pet effect with distance culling, no shadow-casting lights, and a per-screen particle budget scaled by player count. Cites references/animation/effects-library.md.",
+      "assertions": [
+        "Moves the hatch and pet effects off the server: server announces what happened, clients draw it",
+        "Uses `Rate = 0` with `:Emit(n)` for one-shot bursts instead of continuous emitters",
+        "Times the reveal from an animation marker or tween completion rather than a fixed wait",
+        "Says to set `Enabled = false` and call `:Clear()` before destroying an emitter",
+        "Rejects per-pet PointLights, or at least `Shadows = true` on cosmetic lights",
+        "Shares emitters per pet effect type and culls auras by distance",
+        "References references/animation/effects-library.md by name",
+        "Gives an explicit on-screen particle budget for a low-end phone"
+      ]
     }
   ]
 }

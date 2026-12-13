@@ -59,21 +59,39 @@ Priorities determine which animation wins when multiple tracks affect the same j
 
 | Priority                              | Use Case                           |
 | ------------------------------------- | ---------------------------------- |
+| `Enum.AnimationPriority.Core`         | Internal Roblox (avoid overriding) |
 | `Enum.AnimationPriority.Idle`         | Breathing, idle sway               |
 | `Enum.AnimationPriority.Movement`     | Walk, run, jump, fall              |
 | `Enum.AnimationPriority.Action`       | Attack, interact, emote            |
 | `Enum.AnimationPriority.Action2`      | Higher-priority actions            |
 | `Enum.AnimationPriority.Action3`      | Even higher-priority actions       |
 | `Enum.AnimationPriority.Action4`      | Highest action tier                |
-| `Enum.AnimationPriority.Core`         | Internal Roblox (avoid overriding) |
+
+Order matters: `Core < Idle < Movement < Action < Action2 < Action3 < Action4`. Set `Priority`
+explicitly on every track you load; the default (`Idle`) silently loses to the `Animate` script's
+walk and runs at the wrong weight.
 
 ```luau
 slashTrack.Priority = Enum.AnimationPriority.Action
 ```
 
+### Cost and loading
+
+- `animator:LoadAnimation(anim)` can yield the first time it loads an asset. Load at spawn (or on
+  `CharacterAdded`), not inside an attack handler — a yield mid-combo reads as input lag.
+- There is a per-`Animator` track cap. Reuse tracks; don't `LoadAnimation` on every action.
+- `ContentProvider:PreloadAsync({animation})` preloads the asset so the first play does not hitch.
+- Update the `AnimationId`/`Priority` on `CharacterAdded`; a track loaded against the old character
+  is dead once the character respawns.
+- The asset must be owned by (or shared with) the experience owner, or it silently fails to play in
+  live servers.
+- **Where to play**: the local player's own character on the client (replicates through its
+  `Animator`); NPCs on the server, or on clients for purely cosmetic high-count NPCs. Gameplay
+  outcomes (damage, currency) stay server-validated regardless of where the animation plays.
+
 ### MarkerReachedSignal
 
-Animation events let you fire logic at exact frames inside an animation (set markers in the Animation Editor).
+Animation events let you fire logic at exact frames inside an animation (set markers in the Animation Editor). This is the only timing source that stays in sync when animation speed changes — never replace it with `task.wait`.
 
 ```luau
 slashTrack:GetMarkerReachedSignal("HitFrame"):Connect(function(paramValue: string)
@@ -81,6 +99,9 @@ slashTrack:GetMarkerReachedSignal("HitFrame"):Connect(function(paramValue: strin
     print("Hit frame reached!", paramValue)
 end)
 ```
+
+Track events: `track.Stopped` (stopped or interrupted), `track.Ended` (reached its end naturally),
+`track:GetMarkerReachedSignal(name)` (marker). `KeyframeReached` is superseded by markers.
 
 ### Blending Between Animations
 

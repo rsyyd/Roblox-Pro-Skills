@@ -9,7 +9,7 @@ The repository is also a Claude plugin marketplace: the plugin root is `plugins/
 this folder is its single skill (`plugins/roblox-pro-skills/skills/roblox-pro-skills/`). See the root
 `README.md` for marketplace installation.
 
-- **233 markdown files** (145 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
+- **234 markdown files** (146 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
   and a deep library pulled in only when a task needs it.
 - Every file carries an `origin:` header naming the body of work it belongs to. One licence covers
   the package: Apache-2.0, in `LICENSE`.

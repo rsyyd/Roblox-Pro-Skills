@@ -150,3 +150,24 @@ another round trip for nothing. The new answer says the export and size are fine
 shifting the geometry, and gives an Attachment at the base for code that needs a base pivot.
 
 Raw grading with evidence: `evals/grading-pivot.json`.
+
+## Eval 11 — egg hatching and pet VFX (1.6.6)
+
+Added with `references/animation/effects-library.md`. Prompt: a simulator spawns a `Sound` and a
+`ParticleEmitter` on the server when an egg opens, and gives every pet its own `PointLight`.
+
+Run with the skill package only (evals hidden), agent-produced answer graded against eight
+assertions:
+
+| Run | Score | Miss |
+|---|---|---|
+| A (first pass) | 7 / 8 | Never named the reference it followed |
+| B (after the citation constraint) | **8 / 8** | none |
+
+Run A reproduced the whole contract correctly — server-announces/client-draws, `Rate = 0` +
+`:Emit(n)`, `Clear()` before destroy, no per-pet lights, distance culling, the cost table — and
+still scored 7/8 because the answer was untraceable. That is a real defect for a skill whose
+premise is checkable work, so SKILL.md now carries it as a hard constraint ("Name the reference you
+followed") rather than a suggestion.
+
+Raw grading with evidence: `evals/grading-events.json`.

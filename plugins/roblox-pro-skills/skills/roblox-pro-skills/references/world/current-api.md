@@ -160,10 +160,15 @@ also accepts asset IDs and DataModel `Content` (Studio beta: "Mixed Content for 
 
 ## Effects
 
-- `ParticleEmitter` (use `:Emit(n)` for bursts), `Beam` (between attachments; lasers, ropes), `Trail`
+- `ParticleEmitter` (use `Rate = 0` + `:Emit(n)` for one-shot bursts; see `../animation/effects-library.md` for the full event-effect recipe set: admin events, egg hatching, pet effects),
+  `Beam` (between attachments; lasers, ropes), `Trail`
   (swords, projectiles), `Highlight` (outline/fill; limited count), `Explosion` (sets off physics —
   set `DestroyJointRadiusPercent = 0` and `BlastPressure = 0` for visual-only).
+- `Highlight` counts against a **client cap of ~255 active instances — including disabled ones**.
+  Disabled highlights still consume a slot, so pool them or drop the count instead of toggling.
 - Spawn cosmetic effects on clients; destroy or pool them (`Debris:AddItem(obj, seconds)` is fine).
+  Before destroying a `ParticleEmitter`, set `Enabled = false` and call `:Clear()` so in-flight
+  particles do not linger on screen.
 
 ## Related skills
 

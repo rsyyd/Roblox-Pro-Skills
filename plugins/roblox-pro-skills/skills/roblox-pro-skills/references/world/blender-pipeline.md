@@ -307,6 +307,28 @@ invisible collision proxy; a simple-looking mesh can have terrible collision if 
 is usually the right choice. Set `RenderFidelity` explicitly only when the asset is always seen at a
 distance and you have measured the saving.
 
+### Author an LOD set for repeated assets
+
+`RenderFidelity` switches between the one mesh the importer produced. For assets that repeat across
+a map, author explicit variants in Blender and swap them yourself:
+
+- **High** — the hero mesh, the budget numbers above.
+- **Low** — a decimated variant at 10–20% of the triangle count. Decimate, keep UVs and the same
+  texture; do not rebuild UVs, or the two variants will not share the atlas.
+- **Swap rule** — a distance threshold around the `RenderFidelity` breakpoints (250/500 studs), or
+  StreamingEnabled's `ModelStreamingMode` so the low variant is what streams in first.
+
+The swap must be invisible at gameplay distances. Compare both variants at the threshold in Studio,
+not in Blender.
+
+### Collision proxy for walkable surfaces
+
+For stairs, ramps, and any surface a player walks on, ship the visual mesh with `CanCollide = false`
+plus a separate invisible part or a low-poly proxy mesh set to **Box** or **Hull**. Mesh
+`PreciseConvexDecomposition` on a walkable shape is the most expensive fidelity and still snags;
+invisible primitives do not. Name the proxy `<Asset>_<Part>_Collision` so the Explorer pairing is
+obvious.
+
 ### PBR in Studio
 
 Add a `SurfaceAppearance` child to the MeshPart, assign the five maps, and set `AlphaMode`. If the

@@ -112,10 +112,11 @@ end
 
 ### Sync Sound with Visuals
 
-- Use `MarkerReachedSignal` to trigger sounds at exact animation frames.
+- Use `track:GetMarkerReachedSignal(name)` to trigger sounds at exact animation frames. Never time a
+  sound with `task.wait` — a fixed delay drifts when the animation speed changes.
 - Play impact sounds at the moment of collision, not when the swing starts.
-- Match `PlaybackSpeed` to animation speed adjustments.
-- Use `task.delay` or tween `Completed` events for sequenced audio.
+- Match `PlaybackSpeed` to animation speed adjustments (`track.AdjustSpeed`).
+- Use `tween.Completed` or the next marker for sequenced audio.
 
 ---
 
@@ -413,3 +414,11 @@ return HitEffectSystem
     end)
 ]]
 ```
+
+## Related
+
+- `references/animation/effects-library.md` — admin events, egg hatching, and pet effects: timing
+  tables, one-shot emitters, sound layer, and the per-screen cost ceiling.
+- `references/audio/current-api.md` — the current audio stack (`AudioPlayer` → `Wire` →
+  `AudioEmitter` → `AudioDeviceOutput`) and the classic `Sound` fallback.
+- `references/animation/character-animation.md` — marker-driven animation events.

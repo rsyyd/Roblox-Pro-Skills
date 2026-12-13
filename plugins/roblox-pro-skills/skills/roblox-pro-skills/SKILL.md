@@ -3,13 +3,13 @@ name: roblox-pro-skills
 description: Build, review, audit and ship production Roblox games with verification gates - Luau engineering, architecture, client-server security, DataStores, UI/UX, world building, performance, monetization, testing, and Studio tooling (official MCP, the local bridge, Rustudio gateway). Use this skill whenever the user writes, reviews, debugs or ships Roblox or Luau code, touches a Roblox Studio place, mentions RemoteEvents, DataStores, GamePasses, server authority, exploiters, frame drops, obbies, tycoons, simulators or any Roblox genre, asks to design a Roblox game or economy, wants a map or UI built or audited, or needs a release, security, performance or monetization checklist for a Roblox experience - even if they do not say the word 'skill'.
 license: Apache-2.0 (Copyright 2026 rsyyd; see LICENSE)
 metadata:
-  version: "1.6.5"
+  version: "1.6.6"
   origins: "three internal bodies of work, tracked by the origin: header"
 ---
 
 # Roblox Pro Skills
 
-Roblox work, done to a standard you can check. About 233 markdown files, 145 of them in the reference
+Roblox work, done to a standard you can check. About 234 markdown files, 146 of them in the reference
 library, three rigs that are meant to be followed, layered loading so a small task stays small, a
 tested starter project, and a validator that fails the build when the package stops making sense.
 
@@ -39,11 +39,13 @@ Read this file first, then follow only the routes needed. Don't load the entire 
    desktop; don't assume one viewport.
 6. **Build or edit a map** → `workflows/build-map.md` + `references/studio/scene-spec.md` or
    `templates/{genre}/`; inspect the active Studio place before changing it.
-7. **Apply edits through Rustudio** → `workflows/integrate-rustudio.md` +
+7. **Add an effect (hatch, pet, admin event, hit VFX)** → `references/animation/effects-library.md`
+   + `references/animation/particles-beams.md` + `references/audio/current-api.md`.
+8. **Apply edits through Rustudio** → `workflows/integrate-rustudio.md` +
    `references/studio/rustudio.md` (identify window, read, one undo step per intent, prove with
    `play`/`screenshot`/`capture_profile`).
-8. **Improve performance** → `references/performance/guide.md`; measure before and after.
-9. **Review / prepare release** → `workflows/audit-project.md` + `references/rigs/publish-gate.md`.
+9. **Improve performance** → `references/performance/guide.md`; measure before and after.
+10. **Review / prepare release** → `workflows/audit-project.md` + `references/rigs/publish-gate.md`.
    Report `Implemented`, `Static-check passed`, `Tested`, `Visual-checked`, and `Unverified`
    truthfully. Publishing is user-only unless explicitly requested; never claim it happened.
 
@@ -63,6 +65,8 @@ Read this file first, then follow only the routes needed. Don't load the entire 
   shutdown save, backup. Never "fix" persistence by replacing a live schema without migration.
 - **No fake verification.** If tool unavailable, state exactly what was not verified. No test result
   without execution.
+- **Name the reference you followed.** When an answer rests on a reference file, cite its path; an
+  answer a reader cannot trace to a rule is a guess with confident wording.
 - **Current docs win.** The current-API set tracks the 2026 API. If behavior or an API is uncertain, check
   `references/luau/current-api.md`, the relevant `references/*/current-api.md`, or official Creator
   documentation. Never assert a source's age proves its accuracy.
@@ -101,6 +105,7 @@ Read this file first, then follow only the routes needed. Don't load the entire 
 | pick a genre blueprint | `templates/README.md` (6 genre sets + 4 original blueprints) |
 | match how a genre looks, reads, and sells itself | `references/reference-games/README.md` (palette, HUD, icons, thumbnail gap) |
 | build a map from a spec | `examples/scene-specs/` + `references/studio/scene-spec.md` |
+| add hatch, pet, or event VFX/SFX | `references/animation/effects-library.md` |
 | model, texture, or export a custom 3D asset | `references/world/blender-pipeline.md` |
 
 Unsure what exists: `references/INDEX.md` (library map) and `SKILL_CATALOG.md` (every file, purpose,

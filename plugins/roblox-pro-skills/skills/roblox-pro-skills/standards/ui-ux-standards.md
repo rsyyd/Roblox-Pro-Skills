@@ -30,6 +30,8 @@ for anything a player sees. It applies to UI, world, effects, and pacing of feed
 - **Targets**: touch targets ≥ 44×44 px effective; spacing between buttons ≥ 8 px.
 - **Motion**: transitions 120–220 ms with ease-out; never animate layout-causing properties
   (`Size`/`Position` on many siblings) — use `UIScale`/`CanvasGroup` where possible.
+  Respect the player's reduced-motion setting (`@ReducedMotionEnabled{True}` style query): swap
+  movement for fades and keep the state change legible.
 - **States**: every interactive element has rest / hover (desktop) / pressed / disabled. Missing states
   is the most common "AI-made" tell.
 - **Consistency**: same corner radius, same stroke thickness, same shadow, same icon weight.
@@ -54,6 +56,7 @@ for anything a player sees. It applies to UI, world, effects, and pacing of feed
 - **Input → response < 100 ms**: press feedback (sound/scale) fires locally on the client
   immediately; server confirmation follows.
 - **Reward moments**: numbers, particles, and sound together, not one of the three.
+  Timing rules and the cost ceiling per screen: `references/animation/effects-library.md`.
 - **Failure is obvious**: an error toast names the problem in player language ("Not enough coins"),
   not internals.
 - **Cooldown communication**: remaining time visible, not guessed.

@@ -10,7 +10,7 @@
       "name": "roblox-pro-skills",
       "source": "./plugins/roblox-pro-skills",
       "displayName": "Roblox Pro Skills",
-      "description": "Build, review, audit and ship production Roblox games with verification gates. Bundles a 145-file reference library, mandatory security and data-safety rigs, genre templates, a tested starter kit, and Studio MCP workflows.",
+      "description": "Build, review, audit and ship production Roblox games with verification gates. Bundles a 146-file reference library, mandatory security and data-safety rigs, genre templates, a tested starter kit, and Studio MCP workflows.",
       "category": "development",
       "tags": [
         "roblox",

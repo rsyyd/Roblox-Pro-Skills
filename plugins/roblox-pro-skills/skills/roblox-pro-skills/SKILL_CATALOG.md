@@ -43,6 +43,7 @@ this package, `legacy-lessons` is the oldest layer, `current-api` tracks the 202
 | `references/animation/character-animation.md` | legacy-lessons | Animation and VFX: Character Animation — Loading, playing, and blending animations; Animator vs AnimationController. |
 | `references/animation/character-controller.md` | current-api | Character Controller Library (CCL) — beta — Character controller library notes. |
 | `references/animation/current-api.md` | current-api | Characters and animation — Character and animation rules kept current. |
+| `references/animation/effects-library.md` | authored | Event Effect Library — admin event, egg hatch, and pet effect recipes with timing tables, one-shot emitters, sound layer, and cost ceilings. |
 | `references/animation/particles-beams.md` | legacy-lessons | Animation and VFX: Particles Beams — ParticleEmitter, Beam, and Trail recipes with performance limits. |
 | `references/animation/sound-camera.md` | legacy-lessons | Animation and VFX: Sound Camera — Sound design, spatial audio, and camera shake/FOV effects. |
 | `references/animation/tween-vfx-lighting.md` | legacy-lessons | Animation and VFX: Tween Vfx Lighting — Tweens for VFX and lighting/atmosphere changes for mood. |

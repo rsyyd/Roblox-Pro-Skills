@@ -42,8 +42,11 @@ end
 
 wire(player, fader)
 wire(fader, output)
-player:Play()
+player:Play() -- optional atTime: player:Play(0) starts from the beginning
 ```
+
+`AudioPlayer:Play(atTime?)` takes an optional start time in seconds. `AudioPlayer:Stop()` halts
+playback; `AudioPlayer.Volume` is the per-player volume (not `TimeVolume`).
 
 ## 3D audio with the Audio API
 
@@ -52,6 +55,9 @@ player:Play()
   wire `AudioListener → AudioDeviceOutput` (done automatically in default setups).
 - Distance falloff and directionality are set on the emitter/listener (`AudioEmitter:SetDistanceAttenuation`,
   the `AudioInteractionGroup` string property on emitters and listeners scopes who hears what).
+  When you shape falloff by hand, set `AudioEmitter.DistanceAttenuationMode = Enum.DistanceAttenuationMode.Custom`
+  first, then pass a `{ [studs]: volume }` table; without `Custom` the table is ignored.
+  `AudioEmitter.EmitterSize` widens the near field so the sound does not collapse to a point.
 - **Acoustic simulation** (fully released for the Audio API; `Sound` support is a Studio beta, see below): set
   `SoundService.AcousticSimulationEnabled = true` (in Studio) and 3D audio is muffled by walls, bends around
   corners, and reverbs in rooms. Per part: `BasePart.AudioCanCollide` (false = doesn't block sound); thicker and
@@ -113,7 +119,8 @@ return playAt
 
 - Effects: `AudioEqualizer`, `AudioCompressor`, `AudioReverb`, `AudioEcho`, `AudioChorus`, `AudioDistortion`,
   `AudioFlanger`, `AudioPitchShifter`, `AudioTremolo`, `AudioFilter`, `AudioLimiter`, `AudioAnalyzer` (read
-  loudness/spectrum for visualizers).
+  loudness/spectrum for visualizers; `AudioAnalyzer.WindowSize` sets the analysis window in samples —
+  larger = smoother and slower, smaller = snappier).
 - `AudioTextToSpeech` (artificial voices) and `AudioSpeechToText` (transcription). `AudioTextToSpeech.AutoLocalize`
   (default `true`) translates the text into each player's language (11 languages) and picks a matching
   voice; set it to `false` for text that must stay as written (names, chants). Uploaded TTS assets aren't translated.

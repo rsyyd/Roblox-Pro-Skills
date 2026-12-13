@@ -85,6 +85,11 @@ ROUTES: dict[str, list[str]] = {
                      "tools/market_probe.py"],
     "phase prompt": ["references/design/prompt-library.md", "workflows/kit-intake.md",
                      "references/design/review-loop.md"],
+    "egg hatch pet vfx": ["references/animation/effects-library.md",
+                          "references/animation/particles-beams.md",
+                          "references/audio/current-api.md"],
+    "admin event effect": ["references/animation/effects-library.md",
+                           "references/rigs/remote-auth.md"],
 }
 
 

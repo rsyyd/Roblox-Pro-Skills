@@ -2,9 +2,23 @@
 # Animation and VFX: Sound Camera
 
 > Sound design, spatial audio, and camera shake/FOV effects.
-> Verify against current docs before relying on details.
+> Classic `Sound` recipes below; for the modular audio graph, distance attenuation, effects, and
+> voice, start with `../audio/current-api.md`.
 
 ## Sound Design
+
+### Which audio system
+
+Two coexist: the classic **`Sound`** (one object, parented to a part or `SoundService`, routed
+through `SoundGroup`s) and the **Audio API** (`AudioPlayer` → `Wire` → `AudioEmitter`/`AudioListener`
+→ `Wire` → `AudioDeviceOutput`). `Sound` is fine for simple SFX and existing code; use the Audio API
+when you need mixing graphs, effect objects, analyzers, voice processing, or TTS.
+
+Rules that apply to both:
+- `ContentProvider:PreloadAsync({...})` the sounds you need at join; not everything.
+- Start client-side audio for UI and local feedback; the server plays only sounds everyone must hear.
+- Destroy or pool one-shots — a `Sound` per shot with no `Ended` cleanup is a leak.
+- Always give the player Music and SFX volume controls (`SoundGroup.Volume` or `AudioFader`).
 
 ### Sound Objects
 
@@ -77,6 +91,8 @@ sfxGroup.Volume = 0.3  -- all SFX sounds update
 
 ### Triggering Sounds with Animation Events
 
+Sync to an animation **marker**, not a timer. Replace the `task.wait` guesses with a marker named in
+the Animation Editor; the marker fires on the frame regardless of playback speed.
 ```luau
 -- Sync a footstep sound to walk animation markers
 walkTrack:GetMarkerReachedSignal("Footstep"):Connect(function()

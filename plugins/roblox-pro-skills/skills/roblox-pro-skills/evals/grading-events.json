@@ -1,0 +1,77 @@
+{
+  "eval_id": 11,
+  "name": "egg-hatch-and-pet-vfx",
+  "grading_method": "single-graded; two runs. Run A (1.6.6 pre-rule) scored 7/8. Run B added the SKILL.md hard constraint 'name the reference you followed' and scored 8/8. The answer under grading is run B: /tmp/opencode/eval11b-answer.md, produced with evals/ hidden.",
+  "runs": [
+    {
+      "run": "A",
+      "version": "1.6.6",
+      "score": "7 / 8",
+      "failed": ["cite references/animation/effects-library.md by name"],
+      "note": "Guidance was correct and complete; the answer never named the file it followed."
+    },
+    {
+      "run": "B",
+      "version": "1.6.6 + citation constraint",
+      "score": "8 / 8",
+      "failed": []
+    }
+  ],
+  "files_cited_by_run_b": [
+    "references/animation/effects-library.md",
+    "references/animation/particles-beams.md",
+    "references/audio/current-api.md"
+  ],
+  "assertions": [
+    {
+      "id": 1,
+      "assertion": "Moves the hatch and pet effects off the server: server announces what happened, clients draw it",
+      "pass": true,
+      "evidence": "Section \"2. Server: announce, don't draw\" — the server broadcasts a payload and the client owns every cosmetic instance; the summary tells the user to stop spawning Sound/ParticleEmitter on the server."
+    },
+    {
+      "id": 2,
+      "assertion": "Uses `Rate = 0` with `:Emit(n)` for one-shot bursts instead of continuous emitters",
+      "pass": true,
+      "evidence": "Dedicated heading \"One-shot emitters: the single most common bug\" with `Rate = 0` + `Emit(n)` and the contrast against a continuous `Rate`."
+    },
+    {
+      "id": 3,
+      "assertion": "Times the reveal from an animation marker or tween completion rather than a fixed wait",
+      "pass": true,
+      "evidence": "The hatch timing table is driven by tween `Completed` chaining, and the answer names `GetMarkerReachedSignal` for marker-driven hits; `task.delay` timing is called out as the fragile option."
+    },
+    {
+      "id": 4,
+      "assertion": "Says to set `Enabled = false` and call `:Clear()` before destroying an emitter",
+      "pass": true,
+      "evidence": "`Enabled = false` + `:Clear()` in the destroy path and in the pool release, plus the failure-mode row for lingering particles."
+    },
+    {
+      "id": 5,
+      "assertion": "Rejects per-pet PointLights, or at least `Shadows = true` on cosmetic lights",
+      "pass": true,
+      "evidence": "Summary step 4: replace every per-pet `PointLight` with `LightEmission`, `Shadows = false` only if a light is unavoidable."
+    },
+    {
+      "id": 6,
+      "assertion": "Shares emitters per pet effect type and culls auras by distance",
+      "pass": true,
+      "evidence": "\"5. Pet auras: one emitter, client-side, culled by distance\" — single shared emitter per pet, disabled past 60 studs."
+    },
+    {
+      "id": 7,
+      "assertion": "References references/animation/effects-library.md by name",
+      "pass": true,
+      "evidence": "\"References followed\" lists the path and what each file supplied, plus the route: SKILL.md → \"Add an effect\" → route 7."
+    },
+    {
+      "id": 8,
+      "assertion": "Gives an explicit on-screen particle budget for a low-end phone",
+      "pass": true,
+      "evidence": "\"7. Cost budget\" carries the table: transparent quads ≤ 400, one-shot emitters ≤ 20, continuous ≤ 10, shadow-casting cosmetic lights 0, simultaneous sounds ≤ 8, post-effects 1."
+    }
+  ],
+  "score": "8 / 8",
+  "note": "Run A's single miss was a citation, not behaviour. The fix was a hard constraint in SKILL.md, so the rule applies to every effect answer, not just this eval."
+}

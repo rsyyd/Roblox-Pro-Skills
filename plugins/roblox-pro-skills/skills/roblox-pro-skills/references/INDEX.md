@@ -13,7 +13,8 @@ Task-focused entry points. Load a topic file, not the whole folder.
   `gameplay/game-feel.md`
 - UI: `ui/{current-api,foundations,layout,animation-input,patterns,styling-frameworks,input}.md`; HUD table
   and tutorial pattern in `ui/hud-and-tutorial.md`; quality gate `../standards/ui-ux-standards.md`
-- Animation/VFX: `animation/` (character, particles/beams, tweens/lighting, sound/camera)
+- Animation/VFX: `animation/` (characters, particles/beams, tweens/lighting, sound/camera); event,
+  hatch, and pet effect recipes with timings and cost ceilings in `animation/effects-library.md`
 - Performance: `performance/{current-api,guide,profiling}.md`; cost budget `rigs/cost-and-data-safety.md`
 - Testing: `testing/{current-api,frameworks,mocking-integration,organization-ci,cloud-test-runner}.md`
 - Monetization: `monetization/{current-api,gamepasses-products,pricing-ethics,ads-and-extras}.md`; balance

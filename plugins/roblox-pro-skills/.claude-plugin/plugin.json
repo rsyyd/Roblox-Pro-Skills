@@ -1,7 +1,7 @@
 {
   "name": "roblox-pro-skills",
   "displayName": "Roblox Pro Skills",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "description": "Production Roblox development skill for Claude: Luau, architecture, client-server security, DataStores, UI/UX, world building, performance, monetization, testing, and Studio tooling with verification gates.",
   "author": {
     "name": "rsyyd",

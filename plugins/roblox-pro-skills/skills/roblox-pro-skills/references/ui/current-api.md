@@ -82,7 +82,10 @@ Roblox's engine-level styling replaces copy-pasted property values:
 - **Tokens** are attributes on a token sheet (`$Primary`, `$Radius`); **themes** are sheets deriving tokens
   (`StyleDerive`); swap themes by retargeting the `StyleDerive`.
 - A `StyleLink` under a `ScreenGui` applies one sheet to that tree. **Style queries** (`@Name`) switch
-  styles by screen size, input type, or accessibility settings.
+  styles by screen size, input type, or accessibility settings — the built-in queries are
+  `@ViewportDisplaySize{Small,Medium,Large}`, `@PreferredInput{Gamepad,KeyboardAndMouse,Touch}`,
+  `@PreferredTextSize{Medium,Large,Larger,Largest}`, and `@ReducedMotionEnabled{True,False}`. Prefer a
+  query over a script that reads screen size and rewrites properties by hand.
 - Edit visually in Studio's **Style Editor**. Details and a code example: [references/styling-and-frameworks.md](./styling-frameworks.md).
 
 ## Cross-platform input in UI
@@ -111,6 +114,8 @@ Roblox's engine-level styling replaces copy-pasted property values:
 ## Animation and feel
 
 - Tween on the client: `TweenService:Create(frame, TweenInfo.new(0.2, Enum.EasingStyle.Quad), { Position = ... }):Play()`.
+- Respect the player's reduced-motion setting: the `@ReducedMotionEnabled{True}` style query is the
+  supported way to swap movement-heavy transitions for fades. Keep state changes legible without motion.
 - Animate `UIScale.Scale` for pop effects rather than `Size` (keeps layout stable).
 - `CanvasGroup` fades a whole subtree (`GroupTransparency`) but renders to a texture: use it for
   fading panels, not for large always-visible UI (memory/quality cost).

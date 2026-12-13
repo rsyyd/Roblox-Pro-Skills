@@ -60,6 +60,11 @@ surfaceGui.Parent = workspace.SignPart
 -- Also set surfaceGui.Adornee = workspace.SignPart if parented elsewhere
 ```
 
+**`SurfaceGui` input is special.** Clicking or touching a `SurfaceGui` only produces input when two
+conditions hold: the `SurfaceGui` sits under the local player's `PlayerGui` (cloned per player, not
+left in `Workspace`), and the part under it has `CanQuery = true` so the ray hits it. A `SurfaceGui`
+parented to a part in `Workspace` renders, but its buttons are dead.
+
 ### BillboardGui (Floating in 3D)
 
 Always faces the camera. Used for nametags, damage numbers, quest markers.

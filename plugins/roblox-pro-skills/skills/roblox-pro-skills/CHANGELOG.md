@@ -2,7 +2,54 @@
 
 All changes to this skill package. Dates are local (UTC+0).
 
-## 1.6.5 — 2026-12-13
+## 1.6.6 — 2026-12-13
+
+Event-effect library, and corrections where the animation, audio, UI, and asset references had
+drifted from the current engine API.
+
+### Added
+- `references/animation/effects-library.md` — the missing recipe set for the three effects every
+  simulator ships: **admin/server events**, **egg hatching**, and **pet effects**. Each has a
+  timing table (shake → charge → crack → burst → reveal), one-shot emitter rules (`Rate = 0` +
+  `:Emit(n)`), the server-announces / client-draws split, the sound layer, a per-screen cost
+  budget, a failure-mode table, and a verification list.
+- SKILL.md routes "add an effect" (entry 7, plus a row in "When to read what");
+  `references/INDEX.md` and `SKILL_CATALOG.md` list the new file; two routing test cases
+  (`egg hatch pet vfx`, `admin event effect`).
+
+### Fixed
+- `references/animation/best-practices.md`: animation-event audio now uses
+  `track:GetMarkerReachedSignal(name)`; a fixed `task.wait` delay drifts when animation speed changes.
+  Added a Related block pointing at the effects library and the audio stack.
+- `references/animation/character-animation.md`: priority table ordered `Core < Idle < Movement <
+  Action < Action2 < Action3 < Action4`; added track events, preload/reuse rules, the per-Animator
+  track cap, owner/shared-asset requirement, and where to play (client for own character, server for
+  NPCs, gameplay outcomes still server-validated).
+- `references/animation/sound-camera.md`: header now distinguishes the classic `Sound` recipes from the
+  `AudioPlayer` graph and points at `references/audio/current-api.md`; marker-not-timer rule for
+  marker audio.
+- `references/audio/current-api.md`: `AudioEmitter:SetDistanceAttenuation` only applies when
+  `DistanceAttenuationMode == Custom`; note `EmitterSize`, `AudioPlayer:Play(atTime?)`,
+  `AudioPlayer.Volume`, and `AudioAnalyzer.WindowSize`.
+- `references/world/current-api.md`: `Highlight` has a client cap of ~255 instances and **disabled
+  highlights still count**; one-shot particles fail with a continuous `Rate`; clear before destroy.
+- `references/ui/current-api.md` and `standards/ui-ux-standards.md`: respect the reduced-motion
+  style query; built-in style queries named explicitly.
+- `references/ui/foundations.md`: `SurfaceGui` input requires `PlayerGui` ancestry and
+  `CanQuery = true` on the part; parented to `Workspace` the buttons are dead.
+- `references/world/blender-pipeline.md`: added an explicit **LOD set** recipe (`RenderFidelity`
+  switches fidelity on one mesh; repeated assets need authored low variants) and a **collision
+  proxy for walkable surfaces** section.
+
+### Changed
+- Version 1.6.6 in `SKILL.md` frontmatter and `plugin.json`.
+
+### Tested
+- `tools/validate.py`: 234 markdown files, 0 errors, 0 warnings.
+- `tests/check_package.py`: PASS, 0 failed assertions.
+- `tests/check_routing.py`: 40 routes, 102 targets, 0 failures.
+- Eval 11 (`egg-hatch-and-pet-vfx`) added; result recorded in `evals/REPORT.md`.
+
 
 End-to-end import test in Rustudio with Blender 4.3.2; correct the pivot guidance.
 
@@ -53,7 +100,7 @@ Blender asset pipeline, from blockout to a MeshPart that passes a phone playtest
   used `-Z Forward`, and asserted a 10,000-triangle ceiling. Detail in `evals/REPORT.md`.
 
 ### Changed
-- Package counts: 233 markdown files, 145 in the reference library. Marketplace descriptions follow.
+- Package counts: 234 markdown files, 146 in the reference library. Marketplace descriptions follow.
 
 ## 1.6.3 — 2026-12-13
 
