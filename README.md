@@ -1,106 +1,74 @@
 # Roblox Pro Skills
 
-An Agent Skill for building Roblox games with an AI agent, written for people who intend to ship
-rather than demo. Luau, architecture, security, data safety, UI, world building, networking,
-performance, testing, monetization, and Studio tooling — with gates that ask for evidence instead of
-confidence.
+Production Roblox development skills for Claude. This repository is a Claude plugin marketplace with one
+plugin, `roblox-pro-skills`, and the same content installs as a plain Agent Skill in OpenCode, Codex,
+Cursor, or Claude Code's skills directory.
 
-- **232 markdown files** (144 in the reference library), loaded in layers: a short entry point, a set of rules that always apply,
-  and a deep library pulled in only when a task needs it.
-- Every file carries an `origin:` header naming the body of work it belongs to. One licence covers
-  the package: Apache-2.0, in `LICENSE`.
-- **55 genre stills** — five per template in `assets/examples/`, mixing key art, gameplay, map,
-  detail, and UI frames where the game publishes them. `SOURCES.md` records the game, creator,
-  place, asset ID, and what to read from each frame.
-- **Eleven genre dossiers** (`references/reference-games/`): for each template, a shipped reference
-  game with its sampled palette, map shape, HUD zones, icon language, and the gap between its
-  thumbnail and its gameplay. The dossiers are the spec; the stills are the mood board.
-- **Three rigs** — implementation shapes you either follow or argue with in review:
-  `references/rigs/remote-auth.md` (a hostile-input pipeline with a `RemoteGuard` module you can
-  drop in), `references/rigs/cost-and-data-safety.md` (cost and persistence budgets, and the order
-  writes happen in on shutdown), `references/rigs/publish-gate.md` (an evidence gate with a fixed
-  set of status words).
-- **Three Studio toolchains** are supported: the official Studio MCP, the local bridge, and the
-  Rustudio gateway (`references/studio/rustudio.md`).
-- **A tested starter kit** in `templates/starter-kit/` plus `tools/new_project.py`: Rojo tree, every
-  number in Config, one `Net.luau`, a DataService with retries and migration, a server-authoritative
-  purchase, and Lune tests. `bash tools/check_all.sh` must print `ALL CHECKS PASSED` before a slice
-  counts as built.
-- **The owner-facing loop**: an intake interview (`references/design/intake-interview.md`), a one-screen
-  brief to approve (`templates/game-project/GAME_BRIEF.md`), a LOCKED list against unrequested
-  changes, a review log, a placeholder list, and a mistake file that names the rule each failure
-  produced (`references/design/review-loop.md`).
-- **Market evidence you can regenerate**: `tools/market_probe.py` measures a niche from live data
-  (CCU, top-3 concentration, liveness, favourite rate), and `references/design/market-remeasure.md`
-  documents the procedure and its limits, so no market number has to be taken on trust.
-- Validation and packaging you can run yourself: `tools/validate.py`, `tools/package.py`,
-  `tests/check_package.py`.
-- Ships as a folder, a ZIP, and a `.skill` archive. `INSTALL.md` covers all three.
-
-## Start here
-
-1. Read `SKILL.md` — that is the entry point, and it is short on purpose.
-2. Install for your agent: `INSTALL.md`.
-3. Check it worked: `INSTALL.md#verify`.
-
-## What is where
-
-| Area | Where |
-|---|---|
-| Entry point and hard constraints | `SKILL.md` |
-| Reference table of contents | `references/INDEX.md` |
-| Workflow routes | `workflows/README.md` |
-| Rules agents must follow | `standards/` |
-| Specialist roles | `agents/README.md` |
-| Rig implementations | `references/rigs/` |
-| Genre and project templates | `templates/` |
-| Validation, packaging | `tools/`, `tests/` |
-| Intake, scaffold, project start | `workflows/kit-intake.md`, `templates/starter-kit/` |
-| Runnable examples, actually tested | `examples/` |
-| Images and screenshots | `assets/` |
-| Package design and decisions | `docs/` |
-
-## Stability
-Read `STABILITY.md` before trusting anything here.
-
-The short version: it is usable now, and honest about the split between what has been executed and
-what has only been described. Blind-graded 38 of 38 against 18 of 38 for the same prompts without it.
-539 Luau snippets compiled in a live Studio. The remote, save-path, and DataStore rigs were run, not
-just written. What has not happened: the bulk of the inherited writing was never re-executed, and no
-multiplayer feature has ever been tested with two clients.
-
-## Quality model
-
-No claim here gets the word "done" without one of five status labels — `Implemented`,
-`Static-check passed`, `Tested`, `Visual-checked`, or `Unverified` — and each label needs an evidence
-line. That rule is enforced three ways: in the standard, in the publish gate, and in the QA role.
-It is the single most useful thing in the package, because it makes an optimistic answer impossible
-to write by accident.
+The skill covers Luau, architecture, client-server security, DataStores, UI/UX, world building,
+performance, monetization, testing, and Studio tooling. It ships 232 markdown files (144 in the reference
+library), mandatory implementation rigs, eleven genre dossiers, a tested starter kit, and a validator that
+fails when the package stops making sense.
 
 ## Install
 
+### Claude Code plugin marketplace
+
+```bash
+/plugin marketplace add rsyyd/Roblox-Pro-Skills
+/plugin install roblox-pro-skills@roblox-pro-skills
+```
+
+The plugin is the repository root, so `marketplace.json` and `plugin.json` both live in
+`.claude-plugin/`, and the skill lives at `skills/roblox-pro-skills/`.
+
+### claude.ai
+
+1. Open [claude.ai/plugins](https://claude.ai/plugins) and choose **Add marketplace**.
+2. Paste `https://github.com/rsyyd/Roblox-Pro-Skills` and confirm **Synchronize**.
+3. Open the marketplace and install **Roblox Pro Skills**.
+
+### OpenCode, Codex, Cursor, or a skills directory
+
 ```bash
 git clone https://github.com/rsyyd/Roblox-Pro-Skills.git
-cp -r Roblox-Pro-Skills ~/.config/opencode/skills/roblox-pro-skills
+cp -r Roblox-Pro-Skills/skills/roblox-pro-skills ~/.config/opencode/skills/roblox-pro-skills
 ```
 
-Other hosts: `INSTALL.md`. Or download `roblox-pro-skills.skill` from Releases and unpack it.
+Use the matching destination for your host: `~/.claude/skills/roblox-pro-skills/`,
+`~/.agents/skills/roblox-pro-skills/`, or `.cursor/skills/roblox-pro-skills/`. The installed folder name
+must equal the frontmatter `name` (`roblox-pro-skills`). Full instructions are in
+[`skills/roblox-pro-skills/INSTALL.md`](skills/roblox-pro-skills/INSTALL.md).
 
-**Folder name note:** the spec requires the installed folder to equal the frontmatter name, so install
-as `roblox-pro-skills/`, not as `Roblox-Pro-Skills/`. The `.skill` archive already has the right root
-folder, so unzipping it in the right place is enough.
+## What is inside
 
-## Validation
+| Area | Where |
+|---|---|
+| Entry point and hard constraints | [`skills/roblox-pro-skills/SKILL.md`](skills/roblox-pro-skills/SKILL.md) |
+| Reference table of contents | [`skills/roblox-pro-skills/references/INDEX.md`](skills/roblox-pro-skills/references/INDEX.md) |
+| Workflow routes | [`skills/roblox-pro-skills/workflows/README.md`](skills/roblox-pro-skills/workflows/README.md) |
+| Mandatory implementation rigs | [`skills/roblox-pro-skills/references/rigs/`](skills/roblox-pro-skills/references/rigs/) |
+| Genre templates and starter kit | [`skills/roblox-pro-skills/templates/`](skills/roblox-pro-skills/templates/) |
+| Package design and validation reports | [`skills/roblox-pro-skills/docs/`](skills/roblox-pro-skills/docs/) |
+
+Start with the skill entry point, then follow only the routes a task needs.
+
+## Validate
 
 ```bash
-python3 tools/validate.py        # structure, links, headers, deprecated calls, fence policy
-python3 tests/check_package.py   # assertions, reachability, no placeholders, archive integrity
-python3 tools/package.py         # builds dist/: .zip, .skill, and a single-file markdown
+python3 tests/check_marketplace.py
+
+cd skills/roblox-pro-skills
+python3 tools/validate.py
+python3 tests/check_package.py
+python3 tests/check_routing.py
+python3 tools/package.py --out ../../dist
 ```
 
-CI runs the first three on every push and attaches the build.
+The marketplace check asserts that `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, and
+the skill folder agree on the plugin name and that the skill's frontmatter is valid. CI runs it on every
+push and attaches the built `.zip`, `.skill`, and single-file Markdown to the workflow run.
 
 ## Licensing
 
-Apache-2.0, Copyright 2026 rsyyd — see `LICENSE`. Use it, modify it, ship what you build with it,
-including commercially.
+Apache-2.0, Copyright 2026 rsyyd — see [`LICENSE`](LICENSE). Use it, modify it, and ship what you build
+with it, including commercially.

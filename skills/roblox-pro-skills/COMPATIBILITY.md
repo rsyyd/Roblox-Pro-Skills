@@ -12,7 +12,9 @@ Resources live in subdirectories; links are relative and resolve inside the fold
 | Agent | Install location | Discovery | Status |
 |---|---|---|---|
 | OpenCode | `~/.config/opencode/skills/<name>/` or `.opencode/skills/` | `SKILL.md` frontmatter | Documented, not executed here |
-| Claude Code | `~/.claude/skills/<name>/` or `.claude/skills/` | `/skills` listing, description match | Documented, not executed here |
+| Claude Code (skills dir) | `~/.claude/skills/<name>/` or `.claude/skills/` | `/skills` listing, description match | Documented, not executed here |
+| Claude Code (plugin marketplace) | `/plugin marketplace add rsyyd/Roblox-Pro-Skills` | `.claude-plugin/marketplace.json` + `plugin.json` | Manifests validated structurally; not executed here |
+| claude.ai (plugin marketplace) | Add marketplace with the repository URL | `.claude-plugin/marketplace.json` + `skills/` | Manifests validated structurally; not executed here |
 | Codex | `~/.agents/skills/<name>/` or `.agents/skills/` | Agent Skills folder scan | Documented, not executed here |
 | Cursor | `.cursor/skills/<name>/` or `.agents/skills/` | Skill list, description match | Documented, not executed here |
 | Other Agent Skills clients | any skills directory | spec-compliant `SKILL.md` | Expected, untested |
@@ -34,6 +36,10 @@ Requires nothing beyond Python 3.11 + stdlib for `tools/` and `tests/`.
 
 ## Packaging
 
+- Claude plugin marketplace: `.claude-plugin/marketplace.json` lists one plugin, `roblox-pro-skills`,
+  whose `source` is `"."`. The plugin root carries `.claude-plugin/plugin.json` and the skill at
+  `skills/roblox-pro-skills/`. `tests/check_marketplace.py` asserts the manifests and the skill folder
+  agree.
 - `.skill` = ZIP archive, entries rooted at `roblox-pro-skills/`, produced by `tools/package.py`,
   matching Anthropic's `package_skill.py` format. Verified with `zipfile.testzip()` and entry listing
   in `tests/check_package.py`.
@@ -41,7 +47,8 @@ Requires nothing beyond Python 3.11 + stdlib for `tools/` and `tests/`.
 
 ## Known incompatibilities
 
-- The per-skill installers and plugin marketplaces used by the upstream projects do not apply here.
-  `INSTALL.md` is the only install path that matches this package.
+- The plugin marketplace format is validated against the published Claude manifest rules, but this
+  machine has no Claude Code or claude.ai client to execute an install. The folder and Agent Skills
+  install paths remain the fallback.
 - The skill does not bundle the Studio bridge binaries; it documents them and links upstream.
 - There is no PowerShell installer. The copy commands work unchanged on any shell.

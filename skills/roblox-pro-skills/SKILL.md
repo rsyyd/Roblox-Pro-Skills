@@ -3,7 +3,7 @@ name: roblox-pro-skills
 description: Build, review, audit and ship production Roblox games with verification gates - Luau engineering, architecture, client-server security, DataStores, UI/UX, world building, performance, monetization, testing, and Studio tooling (official MCP, the local bridge, Rustudio gateway). Use this skill whenever the user writes, reviews, debugs or ships Roblox or Luau code, touches a Roblox Studio place, mentions RemoteEvents, DataStores, GamePasses, server authority, exploiters, frame drops, obbies, tycoons, simulators or any Roblox genre, asks to design a Roblox game or economy, wants a map or UI built or audited, or needs a release, security, performance or monetization checklist for a Roblox experience - even if they do not say the word 'skill'.
 license: Apache-2.0 (Copyright 2026 rsyyd; see LICENSE)
 metadata:
-  version: "1.6.1"
+  version: "1.6.2"
   origins: "three internal bodies of work, tracked by the origin: header"
 ---
 
@@ -102,7 +102,7 @@ Read this file first, then follow only the routes needed. Don't load the entire 
 | match how a genre looks, reads, and sells itself | `references/reference-games/README.md` (palette, HUD, icons, thumbnail gap) |
 | build a map from a spec | `examples/scene-specs/` + `references/studio/scene-spec.md` |
 
-Unsure what exists: `references/INDEX.md` (library map) and `../SKILL_CATALOG.md` (every file, purpose,
+Unsure what exists: `references/INDEX.md` (library map) and `SKILL_CATALOG.md` (every file, purpose,
 provenance). Folder indexes: `standards/README.md`, `templates/README.md`, `workflows/README.md`,
 `agents/README.md`, `examples/README.md`.
 

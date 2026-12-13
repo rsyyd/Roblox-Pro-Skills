@@ -1,5 +1,10 @@
 # Architecture
 
+The skill lives at `skills/roblox-pro-skills/` in the marketplace repository. The repository root adds
+`.claude-plugin/marketplace.json` (one plugin entry with `source: "."`) and `.claude-plugin/plugin.json`
+(plugin metadata). The paths below are relative to the skill folder, which is also the standalone
+`.skill` package root.
+
 ## The model
 
 One Agent Skill, loaded in layers, with the entry point always in view.

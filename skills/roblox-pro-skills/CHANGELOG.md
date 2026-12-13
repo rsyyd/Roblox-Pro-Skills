@@ -2,6 +2,33 @@
 
 All changes to this skill package. Dates are local (UTC+0).
 
+## 1.6.2 — 2026-12-13
+
+Claude plugin marketplace packaging.
+
+### Added
+- `.claude-plugin/marketplace.json` — one plugin, `roblox-pro-skills`, with `source: "."` so the
+  repository root is the plugin.
+- `.claude-plugin/plugin.json` — name, display name, version, author, repository, and Apache-2.0
+  licence, matching the marketplace entry.
+- Root `README.md` — Claude Code and claude.ai marketplace installs, plus the Agent Skills folder route.
+- `tests/check_marketplace.py` — asserts the marketplace entry, plugin manifest, and skill folder agree
+  on the plugin name and that the skill frontmatter is valid.
+- `INSTALL.md` — Claude Code and claude.ai marketplace sections.
+
+### Changed
+- The skill moved from the repository root to `skills/roblox-pro-skills/`, the standard plugin and
+  claude.ai layout. Internal links, `tools/package.py`, the validator, and the `.skill` package are
+  unchanged relative to the skill folder.
+- `tests/check_package.py` accepts the build output at the skill, parent, or repository root.
+- CI runs the marketplace check and validates from the skill folder.
+- `ARCHITECTURE.md` and `COMPATIBILITY.md` describe the marketplace layout.
+
+### Still unverified
+- No Claude Code or claude.ai client is installed on this machine, so adding the marketplace and
+  installing the plugin were validated structurally but not executed here. The folder install path
+  remains the fallback.
+
 ## 1.6.1 — 2026-12-12
 
 Measure a niche yourself, and the prompts that open each phase.

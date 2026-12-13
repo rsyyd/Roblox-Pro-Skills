@@ -1,0 +1,27 @@
+{
+  "name": "roblox-pro-skills",
+  "description": "Production Roblox development skills for Claude: Luau, architecture, security, data safety, UI/UX, maps, performance, testing, and Studio workflows with verification gates.",
+  "owner": {
+    "name": "rsyyd",
+    "url": "https://github.com/rsyyd"
+  },
+  "plugins": [
+    {
+      "name": "roblox-pro-skills",
+      "source": ".",
+      "displayName": "Roblox Pro Skills",
+      "description": "Build, review, audit and ship production Roblox games with verification gates. Bundles a 232-file reference library, mandatory security and data-safety rigs, genre templates, a tested starter kit, and Studio MCP workflows.",
+      "category": "development",
+      "tags": [
+        "roblox",
+        "luau",
+        "gamedev",
+        "datastore",
+        "security",
+        "ui",
+        "testing",
+        "studio"
+      ]
+    }
+  ]
+}

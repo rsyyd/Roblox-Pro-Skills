@@ -15,17 +15,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Marketplace manifests
+        run: python3 tests/check_marketplace.py
+
       - name: Structural validation
-        run: python3 tools/validate.py
+        run: python3 skills/roblox-pro-skills/tools/validate.py
 
       - name: Package assertions
-        run: python3 tests/check_package.py
+        run: python3 skills/roblox-pro-skills/tests/check_package.py
 
       - name: Routing test
-        run: python3 tests/check_routing.py
+        run: python3 skills/roblox-pro-skills/tests/check_routing.py
 
       - name: Build distribution
-        run: python3 tools/package.py --out dist
+        run: python3 skills/roblox-pro-skills/tools/package.py --out dist
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4

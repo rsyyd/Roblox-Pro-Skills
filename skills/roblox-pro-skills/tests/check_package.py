@@ -255,8 +255,9 @@ def test_evals() -> None:
 
 
 def test_dist() -> None:
-    dist = ROOT.parent / "dist"
-    if not dist.exists():
+    candidates = [ROOT / "dist", ROOT.parent / "dist", ROOT.parent.parent / "dist"]
+    dist = next((p for p in candidates if p.exists()), None)
+    if dist is None:
         return
     name = ROOT.name
     for ext in (".zip", ".skill"):
